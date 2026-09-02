@@ -7,197 +7,171 @@
 <meta name="description" content="Across the American South, the deepest constraint on Black and brown communities is a shortage of durable technical capacity inside local government. Civic Tech Corps is built to close that gap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f6f2; --card:#ffffff; --ink:#1b1916; --dim:#6a655d; --faint:#9a958c;
-    --line:#e6e3db; --line-2:#d7d3ca; --accent:#166b52; --accent-2:#0f4d3a; --accent-soft:#e9f1ec;
-    --maxw:1080px; --ease:cubic-bezier(.16,1,.3,1);
+    --obsidian:#09090b; --graphite:#18181b; --slate:#27272a; --iron:#3f3f46; --steel:#52525b;
+    --fog:#71717a; --ash:#a1a1aa; --mist:#d4d4d8; --cloud:#ececee; --paper:#f4f4f5; --snow:#ffffff;
+    --ember:#ff5a00;
+    --font:'DM Sans',ui-sans-serif,system-ui,-apple-system,sans-serif;
+    --maxw:1200px; --ease:cubic-bezier(.16,1,.3,1);
+    --shadow-md:rgba(0,0,0,.06) 0 4px 16px 0;
+    --shadow-primary:inset 0 .5px 0 0 rgba(255,255,255,.4),inset 0 9px 14px -5px rgba(117,123,133,.35),0 0 0 1.5px rgb(44,46,52),0 4px 6px 0 rgba(0,0,0,.14);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:'Public Sans',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;line-height:1.55}
+  body{margin:0;background:var(--paper);color:var(--graphite);
+    font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.5}
   a{color:inherit;text-decoration:none}
-  ::selection{background:var(--accent);color:#fff}
+  ::selection{background:var(--ember);color:#fff}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .serif{font-family:'Newsreader',Georgia,serif;font-weight:400}
-  h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0}
-  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  .lead{color:var(--dim);font-size:clamp(1.05rem,1.7vw,1.24rem);line-height:1.6;max-width:60ch}
+  h1,h2,h3{font-family:var(--font);font-weight:600;letter-spacing:-.01em;margin:0;color:var(--obsidian)}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fog)}
+  .eyebrow.on-dark{color:var(--ash)}
+  .lead{color:var(--steel);font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.55;max-width:58ch}
+  .lead.on-dark{color:var(--mist)}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(246,246,242,.82);backdrop-filter:blur(12px);
-    border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-  nav.stuck{border-color:var(--line);background:rgba(246,246,242,.94)}
+  nav{position:sticky;top:0;z-index:50;background:rgba(244,244,245,.82);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.stuck{border-color:var(--cloud)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.01em}
-  .brand .mk{width:22px;height:22px;border-radius:6px;background:var(--accent);position:relative;flex:0 0 auto}
-  .brand .mk::after{content:"";position:absolute;inset:6px;border:2px solid #fff;border-radius:3px;border-right-color:transparent;border-bottom-color:transparent}
-  .navlinks{display:flex;align-items:center;gap:28px}
-  .navlinks a{font-size:14px;transition:color .2s}
-  .navlinks a:not(.btn){color:var(--dim)}
-  .navlinks a:not(.btn):hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
-    border-radius:999px;padding:11px 20px;border:1px solid transparent;transition:transform .15s var(--ease),background .2s,border-color .2s;white-space:nowrap}
-  .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--accent-2);color:#fff}
-  .btn-primary:hover{background:var(--accent)}
-  .btn-ghost{border-color:var(--line-2);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-  @media(max-width:720px){.navlinks a:not(.btn){display:none}}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--obsidian)}
+  .brand .mk{width:20px;height:20px;border-radius:6px;background:var(--ember);flex:0 0 auto}
+  .navlinks{display:flex;align-items:center;gap:2px}
+  .navlinks a:not(.btn){font-size:14px;color:var(--iron);padding:8px 12px;border-radius:10000px;transition:color .2s,background .2s}
+  .navlinks a:not(.btn):hover{color:var(--obsidian);background:rgba(0,0,0,.04)}
+  .navlinks .btn{margin-left:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;
+    border-radius:14px;padding:12px 18px;border:none;transition:filter .15s,background .15s,border-color .15s;
+    white-space:nowrap}
+  .btn-primary{background:var(--obsidian);color:#fff;box-shadow:var(--shadow-primary)}
+  .btn-primary:hover{filter:brightness(1.15)}
+  .btn-neutral{background:#fafafa;color:var(--graphite);border:1px solid var(--cloud)}
+  .btn-neutral:hover{background:var(--cloud)}
+  .btn-outline{background:transparent;color:var(--graphite);border:1px solid var(--iron)}
+  .btn-outline:hover{border-color:var(--obsidian);color:var(--obsidian)}
+  @media(max-width:780px){.navlinks a:not(.btn){display:none}}
 
-  section{padding:clamp(84px,12vh,150px) 0}
-  h2.big{font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.08;max-width:20ch}
+  section{padding:clamp(56px,9vh,104px) 0}
+  h2.big{font-size:clamp(1.9rem,4vw,3rem);line-height:1.14;letter-spacing:-.015em;max-width:27ch}
 
   /* hero */
-  #hero{padding-top:clamp(70px,13vh,150px);padding-bottom:clamp(60px,9vh,110px)}
-  #hero h1{font-size:clamp(3rem,9vw,6.4rem);line-height:1;letter-spacing:-.03em;font-weight:500}
-  #hero h1 em{font-style:italic;color:var(--accent)}
-  #hero .lead{margin:28px 0 32px;font-size:clamp(1.1rem,2vw,1.45rem);max-width:44ch}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-meta{margin-top:56px;display:flex;flex-wrap:wrap;gap:26px 44px;padding-top:26px;border-top:1px solid var(--line)}
-  .hero-meta div{font-size:13px;color:var(--dim);max-width:22ch}
-  .hero-meta b{display:block;font-family:'Newsreader',serif;font-size:26px;color:var(--ink);font-weight:500;margin-bottom:2px}
+  #hero{padding-top:clamp(56px,10vh,108px);padding-bottom:clamp(40px,6vh,64px)}
+  #hero h1{font-size:clamp(2.4rem,6.6vw,4.2rem);line-height:1.08;letter-spacing:-.02em;font-weight:600}
+  #hero h1 span{color:var(--fog)}
+  #hero .lead{margin:20px 0 28px;font-size:clamp(1.02rem,1.7vw,1.22rem);max-width:42ch}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
 
   /* section intro */
-  .intro{max-width:64ch;margin-bottom:16px}
-  .intro h2{margin:14px 0 18px}
+  .intro{max-width:62ch;margin-bottom:16px}
+  .intro h2{margin:12px 0 16px}
 
-  /* case library */
-  #cases{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .case{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(24px,5vw,72px);
-    padding:clamp(44px,7vh,80px) 0;border-top:1px solid var(--line)}
-  .case:first-of-type{border-top:0}
-  .chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.02em;
-    padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);background:var(--bg)}
-  .chip.bk{border-color:#c9a4a0;color:#8a3d34;background:#fbf1ef}
-  .case .place{font-family:'Newsreader',serif;font-size:clamp(1.5rem,2.6vw,2rem);margin:16px 0 4px;font-weight:500}
-  .case .sub{color:var(--dim);font-size:13px}
-  .case .fig{margin-top:26px}
-  .case .fig b{font-family:'Newsreader',serif;font-size:clamp(3rem,7vw,4.6rem);line-height:.9;color:var(--accent);font-weight:500;letter-spacing:-.02em}
-  .case .fig span{display:block;color:var(--faint);font-size:12px;margin-top:8px;letter-spacing:.02em}
-  .case .story{font-size:clamp(1.02rem,1.5vw,1.15rem);color:var(--ink);line-height:1.62;max-width:62ch}
-  .case blockquote{margin:22px 0 0;font-family:'Newsreader',serif;font-style:italic;font-size:clamp(1.2rem,2vw,1.5rem);
-    line-height:1.4;color:var(--accent-2);border-left:2px solid var(--accent);padding-left:20px;max-width:56ch}
-  .case .src{margin-top:16px;font-size:12px;color:var(--faint)}
-  @media(max-width:720px){.case{grid-template-columns:1fr;gap:20px}.case .fig{margin-top:12px}}
-
-  /* pattern */
-  #pattern .wrap{max-width:820px}
-  #pattern h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.14;margin-bottom:26px}
-  #pattern p{font-size:clamp(1.05rem,1.6vw,1.2rem);color:var(--dim);line-height:1.7;max-width:62ch}
-  #pattern .kick{color:var(--ink);font-weight:600}
-
-  /* landscape / stats */
-  #gap{background:var(--accent);color:#eaf3ee}
-  #gap .eyebrow{color:#a7d5c3}
-  #gap h2{color:#fff;margin:14px 0 10px}
-  #gap .glead{color:#cfe6da;max-width:60ch;font-size:1.06rem}
-  .gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.16);
-    border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;margin-top:52px}
-  .gaps .g{background:var(--accent);padding:34px clamp(20px,2.4vw,32px)}
-  .gaps .glabel{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fd0bd;margin-bottom:20px}
-  .gaps .stat{display:flex;align-items:baseline;gap:4px}
-  .gaps .num{font-family:'Newsreader',serif;font-size:clamp(2.6rem,5vw,3.8rem);line-height:.9;color:#fff;font-weight:500;letter-spacing:-.02em}
-  .gaps .unit{font-family:'Newsreader',serif;font-size:1.6rem;color:#bfe0d2}
-  .gaps .cap{color:#d3e8de;font-size:13.5px;line-height:1.5;margin-top:14px}
-  .gaps .cap2{color:#a7d5c3;font-size:12px;margin-top:10px}
-  @media(max-width:760px){.gaps{grid-template-columns:1fr}}
-
-  /* map */
-  #map-sec .intro{margin-bottom:34px;max-width:64ch}
-  .mapframe{border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 20px 60px rgba(27,25,22,.08)}
-  .mapframe iframe{display:block;width:100%;height:min(84vh,860px);border:0}
-  @media(max-width:720px){.mapframe iframe{height:min(88vh,640px)}}
-  /* let the map itself run wider than the text column above/below it, capped at 1320px, only where there's room.
-     kept on its own non-.reveal wrapper, since .reveal.in resets transform:none and would cancel the centering. */
-  @media(min-width:1200px){
-    .map-breakout{width:100vw;max-width:1320px;position:relative;left:50%;transform:translateX(-50%)}
-  }
-  .mapnote{margin-top:16px;font-size:13px;color:var(--faint);max-width:70ch}
-
-  /* model */
-  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
-  .pillar{padding-top:22px;border-top:2px solid var(--accent)}
-  .pillar h3{font-size:1.35rem;margin-bottom:8px}
-  .pillar p{color:var(--dim);font-size:.98rem;line-height:1.6;max-width:38ch}
-  @media(max-width:760px){.pillars{grid-template-columns:1fr;gap:26px}}
-  .entity{margin-top:64px;display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
-  .ecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
-  .ecard .tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-  .ecard h3{font-size:1.5rem;margin-bottom:8px}
-  .ecard p{color:var(--dim);font-size:.96rem;line-height:1.6}
-  .elink{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dim);
-    font-size:11.5px;text-align:center;gap:10px;min-width:150px;padding:0 4px}
-  .elink .frow{display:flex;align-items:center;gap:8px;width:100%}
-  .elink .fic{font-family:'Newsreader',serif;font-size:20px;color:var(--accent);flex:0 0 auto;line-height:1}
-  .elink .flab{font-size:11px;color:var(--ink);font-weight:600;text-align:left;line-height:1.3}
-  .elink .fnote{font-size:11px;color:var(--dim);line-height:1.5;margin-top:2px}
-  @media(max-width:760px){.entity{grid-template-columns:1fr}.elink{padding:10px 0}}
-
-  /* people carousel */
-  #people{background:var(--card);border-top:1px solid var(--line)}
-  #people .intro{margin-bottom:36px}
+  /* people carousel: large editorial cards, image on top, full name + title visible */
+  #people{background:var(--paper)}
+  #people .intro{margin-bottom:28px}
   .people-wrap{position:relative}
-  .people-scroll{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 24px;
-    padding:4px 4px 22px;scrollbar-width:none;-ms-overflow-style:none}
+  .people-scroll{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-behavior:auto;scroll-snap-type:none;scroll-padding:0 24px;
+    padding:4px 4px 18px;scrollbar-width:none;-ms-overflow-style:none}
   .people-scroll::-webkit-scrollbar{display:none}
-  .person{scroll-snap-align:start;flex:0 0 auto;width:172px;display:flex;flex-direction:column;align-items:center;
-    text-align:center;gap:9px;padding:22px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);
-    cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
-  .person:hover,.person:focus-visible{border-color:var(--accent);transform:translateY(-3px);
-    box-shadow:0 10px 28px rgba(27,25,22,.08);outline:none}
-  .person img{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;
-    border:1px solid var(--line-2);background:var(--card)}
-  .person .pname{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.3}
-  .person .ptitle{font-size:11.5px;color:var(--dim);line-height:1.42;min-height:2.84em;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .people-arrow{position:absolute;top:112px;width:40px;height:40px;border-radius:50%;background:var(--card);
-    border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;cursor:pointer;
-    z-index:5;box-shadow:0 6px 18px rgba(27,25,22,.1);color:var(--ink);font-size:16px;line-height:1;
-    transition:border-color .2s,color .2s}
-  .people-arrow:hover{border-color:var(--accent);color:var(--accent)}
+  .person{scroll-snap-align:start;flex:0 0 auto;width:272px;display:flex;flex-direction:column;
+    border-radius:32px;border:1px solid var(--cloud);background:var(--snow);overflow:hidden;
+    cursor:pointer;font:inherit;color:inherit;text-align:left;padding:0;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .person:hover,.person:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-md);outline:none}
+  .person img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--paper)}
+  .person .pbody{padding:20px 22px 24px}
+  .person .pname{font-size:19px;font-weight:600;color:var(--obsidian);line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
+  .person .ptitle{font-size:13.5px;color:var(--fog);line-height:1.5}
+  .people-arrow{position:absolute;top:108px;width:40px;height:40px;border-radius:50%;background:var(--snow);
+    border:1px solid var(--cloud);display:flex;align-items:center;justify-content:center;cursor:pointer;
+    z-index:5;color:var(--iron);font-size:16px;line-height:1;box-shadow:var(--shadow-md);transition:border-color .2s,color .2s}
+  .people-arrow:hover{border-color:var(--ember);color:var(--ember)}
   .people-arrow.prev{left:-8px}
   .people-arrow.next{right:-8px}
-  @media(max-width:760px){.people-arrow{display:none}}
-  @media(max-width:480px){.person{width:132px;padding:18px 12px}.person img{width:72px;height:72px}}
+  @media(max-width:900px){.people-arrow{display:none}}
+  @media(max-width:560px){.person{width:224px}.person .pbody{padding:16px 18px 20px}.person .pname{font-size:17px}.person .ptitle{font-size:12.5px}}
 
   /* bio modal */
-  .pmodal-overlay{position:fixed;inset:0;background:rgba(27,25,22,.55);backdrop-filter:blur(3px);
+  .pmodal-overlay{position:fixed;inset:0;background:rgba(9,9,11,.55);backdrop-filter:blur(3px);
     display:flex;align-items:center;justify-content:center;padding:20px;z-index:200;
     opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
   .pmodal-overlay.open{opacity:1;pointer-events:auto}
-  .pmodal{background:var(--card);border-radius:18px;max-width:560px;width:100%;max-height:min(84vh,720px);
-    overflow-y:auto;padding:34px;position:relative;transform:translateY(14px) scale(.98);
-    transition:transform .25s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.28)}
+  .pmodal{background:var(--snow);border:1px solid var(--cloud);border-radius:28px;max-width:560px;width:100%;
+    max-height:min(84vh,720px);overflow-y:auto;padding:30px;position:relative;transform:translateY(12px) scale(.98);
+    transition:transform .25s var(--ease)}
   .pmodal-overlay.open .pmodal{transform:none}
-  .pmodal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
-    border:1px solid var(--line-2);background:var(--bg);display:flex;align-items:center;justify-content:center;
-    cursor:pointer;color:var(--dim);font-size:18px}
-  .pmodal-close:hover{border-color:var(--accent);color:var(--accent)}
-  .pmodal-head{display:flex;gap:18px;align-items:center;margin-bottom:20px;padding-right:34px}
-  .pmodal-head img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:1px solid var(--line-2);flex:0 0 auto}
-  .pmodal-head h3{font-size:1.4rem;margin-bottom:5px}
-  .pmodal-head .ptitle{font-size:13px;color:var(--dim);line-height:1.45}
-  .pmodal-bio{font-size:14.5px;color:var(--ink);line-height:1.68}
+  .pmodal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;
+    border:1px solid var(--cloud);background:var(--paper);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:var(--fog);font-size:17px}
+  .pmodal-close:hover{border-color:var(--ember);color:var(--ember)}
+  .pmodal-head{display:flex;gap:16px;align-items:center;margin-bottom:18px;padding-right:34px}
+  .pmodal-head img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--cloud);flex:0 0 auto}
+  .pmodal-head h3{font-size:1.3rem;margin-bottom:5px;letter-spacing:-.012em}
+  .pmodal-head .ptitle{font-size:12.5px;color:var(--fog);line-height:1.45}
+  .pmodal-bio{font-size:14px;color:var(--iron);line-height:1.65}
   @media(max-width:600px){
-    .pmodal{padding:24px 20px;border-radius:14px}
+    .pmodal{padding:22px 18px;border-radius:24px}
     .pmodal-head{flex-direction:column;align-items:flex-start;gap:12px;padding-right:26px}
-    .pmodal-head img{width:64px;height:64px}
+    .pmodal-head img{width:60px;height:60px}
   }
 
+  /* map */
+  #map-sec{background:var(--paper)}
+  #map-sec .intro{margin-bottom:28px;max-width:62ch}
+  .mapcard{border:1px solid var(--cloud);border-radius:28px;overflow:hidden;background:var(--paper)}
+  .mapcard iframe{display:block;width:100%;height:min(78vh,700px);border:0}
+  @media(max-width:720px){.mapcard iframe{height:min(82vh,560px)}}
+  @media(min-width:1240px){
+    .map-breakout{width:100vw;max-width:1320px;position:relative;left:50%;transform:translateX(-50%)}
+  }
+  .mapnote{margin-top:16px;font-size:12.5px;color:var(--fog);max-width:70ch}
+  .mapnote b{color:var(--iron);font-weight:600}
+
+  /* gap: inverted dark feature band */
+  #gap{background:var(--graphite);color:var(--mist)}
+  #gap h2{color:#fff}
+  .gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+  .gaps .g{background:var(--slate);border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:28px}
+  .gaps .glabel{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ash);margin-bottom:16px}
+  .gaps .stat{display:flex;align-items:baseline;gap:3px}
+  .gaps .num{font-size:clamp(2.2rem,4.4vw,3rem);line-height:.95;color:#fff;font-weight:600;letter-spacing:-.01em}
+  .gaps .unit{font-size:1.4rem;color:var(--ash);font-weight:600}
+  .gaps .cap{color:var(--mist);font-size:13.5px;line-height:1.55;margin-top:14px}
+  .gaps .cap2{color:var(--ash);font-size:12px;margin-top:10px;line-height:1.5}
+  @media(max-width:760px){.gaps{grid-template-columns:1fr}}
+
+  /* model */
+  #model{background:var(--paper)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+  .pillar{padding-top:16px;border-top:2px solid var(--ember)}
+  .pillar h3{font-size:1.1rem;margin-bottom:8px;font-weight:600;letter-spacing:-.01em}
+  .pillar p{color:var(--fog);font-size:.94rem;line-height:1.6;max-width:36ch}
+  @media(max-width:760px){.pillars{grid-template-columns:1fr;gap:22px}}
+  .entity{margin-top:52px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+  .ecard{background:var(--snow);border:1px solid var(--cloud);border-radius:28px;padding:28px}
+  .ecard .tag{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.01em;color:var(--graphite);
+    background:transparent;border:1px solid var(--cloud);border-radius:12px;padding:3px 9px;margin-bottom:14px}
+  .ecard h3{font-size:1.28rem;margin-bottom:8px;font-weight:600;letter-spacing:-.012em}
+  .ecard p{color:var(--fog);font-size:.92rem;line-height:1.6}
+  .elink{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--fog);
+    font-size:11px;text-align:center;gap:8px;min-width:140px;padding:0 4px}
+  .elink .frow{display:flex;align-items:center;gap:8px;width:100%}
+  .elink .fic{font-size:16px;color:var(--ember);flex:0 0 auto;line-height:1}
+  .elink .flab{font-size:10.5px;color:var(--iron);font-weight:500;text-align:left;line-height:1.3}
+  .elink .fnote{font-size:10.5px;color:var(--ash);line-height:1.5;margin-top:2px}
+  @media(max-width:760px){.entity{grid-template-columns:1fr}.elink{padding:10px 0}}
+
   /* close */
-  #close{text-align:center;background:var(--card);border-top:1px solid var(--line)}
-  #close h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;max-width:22ch;margin:0 auto 20px}
-  #close .lead{margin:0 auto 34px;text-align:center}
-  footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--dim);font-size:13px}
+  #close{text-align:center;background:var(--paper)}
+  #close h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.16;max-width:20ch;margin:0 auto 18px}
+  #close .lead{margin:0 auto 32px;text-align:center}
+  footer{border-top:1px solid var(--cloud);padding:40px 0 56px;color:var(--fog);font-size:12.5px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
-  footer .struct{max-width:60ch;line-height:1.6}
+  footer .struct{max-width:58ch;line-height:1.6;color:var(--fog)}
 
   /* reveal */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
   .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -208,7 +182,6 @@
   <a class="brand" href="#top"><span class="mk"></span>Civic Tech Corps</a>
   <div class="navlinks">
     <a href="#map-sec">The map</a>
-    <a href="#cases">The cases</a>
     <a href="#gap">The gap</a>
     <a href="#model">The model</a>
     <a href="#people">Advisors</a>
@@ -219,124 +192,35 @@
 <header id="hero" class="wrap" role="banner">
   <div id="top"></div>
   <p class="eyebrow reveal">Civic Tech Corps</p>
-  <h1 class="reveal" style="margin-top:18px">Capacity,<br><em>not code.</em></h1>
+  <h1 class="reveal" style="margin-top:16px">Capacity, <span>not code.</span></h1>
   <p class="lead reveal">In the American South, the deepest constraint on Black and brown communities is a shortage of durable technical capacity inside local government.</p>
   <div class="hero-cta reveal">
-    <a class="btn btn-primary" href="#cases">See the evidence</a>
-    <a class="btn btn-ghost" href="#model">How the model works</a>
-  </div>
-  <div class="hero-meta reveal">
-    <div><b>5 cases</b>Tennessee, Georgia, Alabama, Mississippi</div>
-    <div><b>Every one</b>disproportionately harmed Black residents</div>
-    <div><b>One pattern</b>local government without the capacity to govern</div>
+    <a class="btn btn-primary" href="#gap">See the evidence</a>
+    <a class="btn btn-neutral" href="#model">How the model works</a>
   </div>
 </header>
+
 <section id="map-sec">
   <div class="wrap">
     <div class="intro reveal">
       <p class="eyebrow">The pipeline</p>
-      <h2 class="big">Recruit the strongest technical talent. Channel it where the field never goes.</h2>
-      <p class="lead">Recruiting begins at the region's HBCUs and the country's top technical schools. The map traces those pipelines into the very communities that failed for lack of capacity. Switch the view to see, for comparison, where the existing national fellowships actually place their people.</p>
+      <h2 class="big">We mapped the civic tech fellowship ecosystem. The South is the gap.</h2>
+      <p class="lead">Six national fellowships place fellows nationwide. The American South, especially communities under 500,000 people, gets almost none of them.</p>
     </div>
     <div class="map-breakout">
-      <div class="mapframe reveal">
+      <div class="mapcard reveal">
         <iframe src="map.html?embed=1" title="Civic Tech Corps recruiting pipeline map" loading="lazy"></iframe>
       </div>
     </div>
-    <p class="mapnote reveal">Flowing lines show talent recruited from HBCUs (pink) and national schools (blue) into the five featured communities. Toggle to "Existing fellowships" for the full placement dataset behind this work.</p>
+    <p class="mapnote reveal"><b>Violet</b> marks HBCU talent, <b>teal</b> marks national recruiting schools, illustrating what a Southern pipeline could look like. Switch to "Existing fellowships" to see where each of the six programs places fellows today.</p>
   </div>
 </section>
-<section id="cases">
-  <div class="wrap">
-    <div class="intro reveal">
-      <p class="eyebrow">A Southern case library</p>
-      <h2 class="big">Five communities. One failure, told five ways.</h2>
-      <p class="lead">Fiscal distress in the South rarely arrives as a clean bankruptcy filing. Several states bar or heavily condition municipal Chapter 9, so failure shows up as state takeovers, receiverships, and slow infrastructure collapse. The absence of a bankruptcy is not the absence of failure.</p>
-    </div>
 
-    <article class="case reveal">
-      <div>
-        <span class="chip bk">Chapter 9 bankruptcy</span>
-        <div class="place">Prichard</div>
-        <div class="sub">Alabama · majority-Black · pop. ~19,000</div>
-        <div class="fig"><b>$0</b><span>PENSION FUND BALANCE, 2009</span></div>
-      </div>
-      <div>
-        <p class="story">A majority-Black city just north of Mobile, Prichard filed for Chapter 9 in 1999 after decades of population loss and mismanagement. In October 2009 the pension fund ran completely dry and the city simply stopped sending checks to about 150 retired workers. Pension experts said they had never seen a US city do this. Some retirees died while they waited.</p>
-        <blockquote>When a city government loses the capacity to manage its own finances, retirees do not get an abstraction, they get no check.</blockquote>
-        <p class="src">Sources: NBC News, ABA Journal, NPR</p>
-      </div>
-    </article>
-
-    <article class="case reveal">
-      <div>
-        <span class="chip bk">Chapter 9 bankruptcy</span>
-        <div class="place">Jefferson County</div>
-        <div class="sub">Birmingham, Alabama · pop. ~659,000</div>
-        <div class="fig"><b>$4B</b><span>TOTAL DEBT AT FILING, 2011</span></div>
-      </div>
-      <div>
-        <p class="story">Home to Birmingham, Jefferson County filed the largest municipal bankruptcy in US history at the time, over roughly four billion dollars in debt tied to a corrupted sewer project. More than twenty people, including four former county commissioners, were convicted. Sewer rates had risen more than 300 percent, and they fell hardest on poor and predominantly Black neighborhoods.</p>
-        <blockquote>The people who structured the debt understood it. The residents who paid for it did not. That asymmetry is exactly where local governments get exploited.</blockquote>
-        <p class="src">Sources: BBC, BirminghamWatch, Wikipedia</p>
-      </div>
-    </article>
-
-    <article class="case reveal">
-      <div>
-        <span class="chip">Structural fiscal distress</span>
-        <div class="place">Jackson</div>
-        <div class="sub">Mississippi · more than 80% Black · pop. ~144,000</div>
-        <div class="fig"><b>$2B+</b><span>WATER-REPAIR ESTIMATE</span></div>
-      </div>
-      <div>
-        <p class="story">Jackson never filed for bankruptcy. A shrinking tax base, a legislature that repeatedly blocked local revenue and bonding authority, and no local capacity to capture available federal dollars combined to produce a 2022 water-system collapse that left most of the city without reliable running water for days. A federal judge appointed an outside manager, and the EPA opened a civil rights investigation.</p>
-        <blockquote>There was federal money on the table and brown water in the pipes at the same time. That gap is about the capacity to reach the money, not the amount of it.</blockquote>
-        <p class="src">Sources: Grist, SPLC, NEJM, CBS News</p>
-      </div>
-    </article>
-
-    <article class="case reveal">
-      <div>
-        <span class="chip">State financial takeover</span>
-        <div class="place">Mason</div>
-        <div class="sub">Tennessee · majority-Black · pop. ~1,350</div>
-        <div class="fig"><b>5 mi</b><span>FROM A $5.6B EV PLANT</span></div>
-      </div>
-      <div>
-        <p class="story">A 153-year-old majority-Black town of about 1,500, Mason sits five miles from Ford's 5.6 billion dollar Blue Oval City plant. In early 2022 the state comptroller urged residents to surrender the town charter, which would have folded Mason into a whiter neighboring county, and then moved to take financial control. The NAACP Legal Defense Fund noted the state had not intervened under prior white leadership when finances were worse.</p>
-        <blockquote>A Black town finally within reach of a generational opportunity nearly lost its charter over its books. Capacity is what lets communities keep the keys to their own government.</blockquote>
-        <p class="src">Sources: Tennessee Lookout, Governing, Local Memphis</p>
-      </div>
-    </article>
-
-    <article class="case reveal">
-      <div>
-        <span class="chip">Controls and corruption failure</span>
-        <div class="place">Stonecrest</div>
-        <div class="sub">Georgia · majority-Black · pop. ~61,000</div>
-        <div class="fig"><b>$6M</b><span>FEDERAL RELIEF DIVERTED</span></div>
-      </div>
-      <div>
-        <p class="story">Among the first majority-Black cities created in modern Georgia, Stonecrest was incorporated in 2017. Its founding mayor pleaded guilty in 2022 to diverting the city's federal pandemic relief. Of six million dollars allocated, funds were routed through a private company that required kickbacks from the churches and businesses that received grants. A brand-new city had stood up its institutions without the financial controls that would have made this far harder.</p>
-        <blockquote>When six million dollars in relief lands on a two-year-old city with no financial controls, the money does not reach the people it was meant for.</blockquote>
-        <p class="src">Sources: U.S. DOJ, AJC, FOX 5 Atlanta</p>
-      </div>
-    </article>
-  </div>
-</section>
-<section id="pattern">
-  <div class="wrap">
-    <h2 class="reveal">Read together, these five make a single argument.</h2>
-    <p class="reveal">Prichard and Jefferson County show what happens after collapse. Jackson shows slow structural strangulation. Mason shows capacity used as a pretext to strip away self-governance. Stonecrest shows a new government failing at its own controls.</p>
-    <p class="reveal" style="margin-top:22px"><span class="kick">The binding constraint across the South is a shortage of durable technical and administrative capacity inside the government itself.</span> Not a shortage of laws. Not always a shortage of money. That is the gap Civic Tech Corps is built to close.</p>
-  </div>
-</section>
 <section id="gap">
   <div class="wrap">
-    <p class="eyebrow reveal">The regional landscape</p>
-    <h2 class="big reveal">Under-resourced across money, connectivity, and capability at once.</h2>
-    <p class="glead reveal">The case for Civic Tech Corps rests on three gaps that compound. The South is not merely poorer. It is systematically starved of the inputs that let a government function, and the gaps stack on top of one another.</p>
+    <p class="eyebrow on-dark reveal">The regional landscape</p>
+    <h2 class="big reveal">Under-resourced on money, connectivity, and capability at once.</h2>
+    <p class="lead on-dark reveal">The case for Civic Tech Corps rests on three gaps that compound. The South isn't merely poorer. It's systematically starved of the inputs that let a government function.</p>
     <div class="gaps reveal">
       <div class="g">
         <div class="glabel">Philanthropy</div>
@@ -353,27 +237,28 @@
       <div class="g">
         <div class="glabel">Capacity</div>
         <div class="stat"><span class="unit">$</span><span class="num" data-count="17">0</span><span class="unit">M</span></div>
-        <div class="cap">Atlanta's cost to recover from the 2018 SamSam ransomware attack, six times the first estimate, with years of police records lost for good.</div>
-        <div class="cap2">The city's own auditor had warned of 1,500 to 2,000 severe vulnerabilities for more than a year. The failure was missing capacity, not a missing product.</div>
+        <div class="cap">Atlanta's cost to recover from the 2018 SamSam ransomware attack. Six times the first estimate, with years of police records lost for good.</div>
+        <div class="cap2">The city's own auditor had warned of 1,500 to 2,000 severe vulnerabilities for over a year. Missing capacity, not a missing product.</div>
       </div>
     </div>
   </div>
 </section>
+
 <section id="model">
   <div class="wrap">
     <div class="intro reveal">
       <p class="eyebrow">The model</p>
       <h2 class="big">Talent inside government that builds capacity that lasts.</h2>
-      <p class="lead">Civic Tech Corps places early-career technical talent inside under-resourced Southern jurisdictions. The lineage is Fuse Corps, the talent-in-government model, applied to the technologists these communities have never been able to hire.</p>
+      <p class="lead">Civic Tech Corps places early-career technical talent inside under-resourced Southern jurisdictions. It's the FuseCorps model, applied to the technologists these communities have never been able to hire.</p>
     </div>
     <div class="pillars">
       <div class="pillar reveal">
         <h3>An HBCU pipeline</h3>
-        <p>Recruiting starts at the region's HBCUs. This is investment in leaders of color who stay in the South and build.</p>
+        <p>Recruiting starts at the region's HBCUs. It's investment in leaders of color who stay in the South and build.</p>
       </div>
       <div class="pillar reveal">
         <h3>Fellows in pairs</h3>
-        <p>Pairs of fellows embed inside a real government office, owning real work rather than shadowing it, long enough to leave lasting systems behind.</p>
+        <p>Pairs embed inside a real government office, owning real work rather than shadowing it, long enough to leave lasting systems behind.</p>
       </div>
       <div class="pillar reveal">
         <h3>An open standard</h3>
@@ -383,9 +268,9 @@
 
     <div class="entity">
       <div class="ecard reveal">
-        <div class="tag">Nonprofit · Boots on the ground</div>
+        <div class="tag">Field programs</div>
         <h3>Civic Tech Corps Fellowship</h3>
-        <p>Recruits and places fellows directly inside local government offices — the people who show up, do the work, and stay long enough to leave real systems behind.</p>
+        <p>Recruits and places fellows directly inside local government offices. They're the people who show up, do the work, and stay long enough to leave real systems behind.</p>
       </div>
       <div class="elink reveal">
         <div class="frow"><span class="fic">&darr;</span><span class="flab">Tools, data &amp; shared standards</span></div>
@@ -393,13 +278,14 @@
         <div class="fnote">The Lab equips the field. The Fellowship proves what the Lab builds.</div>
       </div>
       <div class="ecard reveal">
-        <div class="tag">Public benefit corporation · Continual support</div>
+        <div class="tag">Shared infrastructure</div>
         <h3>Open Civic AI Lab</h3>
-        <p>Builds and sustains the shared technology — an open API standard and data infrastructure that keeps every placement connected long after a fellow moves on.</p>
+        <p>Builds and sustains the shared technology: an open API standard and data infrastructure that keeps every placement connected long after a fellow moves on.</p>
       </div>
     </div>
   </div>
 </section>
+
 <section id="people">
   <div class="wrap">
     <div class="intro reveal">
@@ -428,20 +314,21 @@
     <div class="pmodal-bio" id="pmodalBio"></div>
   </div>
 </div>
+
 <section id="close">
   <div class="wrap">
     <h2 class="reveal">Funders are moving South after decades of neglect.</h2>
     <p class="lead reveal">Capacity is the missing piece that makes those dollars land. Civic Tech Corps builds the governing muscle that turns hard-won local power into a government that can actually deliver.</p>
     <div class="reveal" style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap">
       <a class="btn btn-primary" href="mailto:hello@civictechcorps.org">Partner with us</a>
-      <a class="btn btn-ghost" href="#map-sec">Revisit the evidence</a>
+      <a class="btn btn-outline" href="#map-sec">Revisit the evidence</a>
     </div>
   </div>
 </section>
 
 <footer><div class="wrap">
   <a class="brand" href="#top"><span class="mk"></span>Civic Tech Corps</a>
-  <div class="struct">Civic Tech Corps Fellowship, a nonprofit, places technologists inside local government. Open Civic AI Lab, a public benefit corporation, builds and sustains the shared technology that supports them.</div>
+  <div class="struct">Civic Tech Corps Fellowship places technologists inside local government. Open Civic AI Lab builds and sustains the shared technology that supports them.</div>
 </div></footer>
 
 <script>
@@ -456,10 +343,13 @@
      bio:"Michael Tubbs was elected Mayor of Stockton in 2016 at age 26, becoming the city's first Black mayor and the youngest mayor of a major American city. In office, he launched the Stockton Economic Empowerment Demonstration, the country's first city-led guaranteed income pilot, and founded Mayors for a Guaranteed Income, which has grown into a national network of mayors advancing direct cash assistance. Under his leadership, Stockton saw a 40 percent drop in homicides and was twice named an All-America City by the National Civic League. He later served as Special Advisor for Economic Mobility to Governor Gavin Newsom and founded End Poverty in California (EPIC), a nonprofit advocating for a stronger statewide safety net. Raised in South Stockton, he is a graduate of Stanford University."},
     {img:'img/team/sam-liccardo.jpg',name:'Sam Liccardo',
      title:"U.S. Representative, California's 16th District · Former Mayor of San José",state:'California',
-     bio:"Congressman Sam Liccardo represents California's 16th Congressional District, stretching from Half Moon Bay and Pacifica through San José, Palo Alto, and Mountain View. Before joining Congress in 2025, he served two terms as Mayor of San José, leading major economic growth, transformative housing initiatives, and climate resilience efforts — San José became the largest U.S. city to commit to carbon neutrality and was recognized as the safest large city in America under his leadership. He now serves on the House Committee on Financial Services and chairs the New Democratic Coalition's Innovation and Technology Working Group. He has deep ties to the GovAI Coalition, which grew through Albert Gehami's work during his mayoralty. Before public service, he was a criminal and federal prosecutor in the Southern District of California. He holds degrees from Harvard Law School, Harvard Kennedy School, and Georgetown University."},
+     bio:"Congressman Sam Liccardo represents California's 16th Congressional District, stretching from Half Moon Bay and Pacifica through San José, Palo Alto, and Mountain View. Before joining Congress in 2025, he served two terms as Mayor of San José, leading major economic growth, transformative housing initiatives, and climate resilience efforts. San José became the largest U.S. city to commit to carbon neutrality and was recognized as the safest large city in America under his leadership. He now serves on the House Committee on Financial Services and chairs the New Democratic Coalition's Innovation and Technology Working Group. He has deep ties to the GovAI Coalition, which grew through Albert Gehami's work during his mayoralty. Before public service, he was a criminal and federal prosecutor in the Southern District of California. He holds degrees from Harvard Law School, Harvard Kennedy School, and Georgetown University."},
     {img:'img/team/aneesh-chopra.jpg',name:'Aneesh Chopra',
      title:'First Chief Technology Officer of the United States · Co-Founder & President, CareJourney',state:'Virginia',
      bio:"Aneesh Chopra served as the first Chief Technology Officer of the United States, appointed by President Obama in 2009. As a senior advisor to the President, he championed an open-innovation strategy across the federal government, designed the National Wireless Initiative, launched the Blue Button program giving veterans digital access to their health records, and spearheaded Startup America. Before federal service, he served as Virginia's Secretary of Technology under Governor Tim Kaine, where statewide performance-management innovations helped earn Virginia recognition as one of the best-managed states in the country. He is co-founder and president of CareJourney, a healthcare analytics company applying open data to improve care delivery, and author of Innovative State: How New Technologies Can Transform Government. He holds a B.A. in public health from Johns Hopkins and a Master of Public Policy from Harvard Kennedy School."},
+    {img:'img/team/lenny-mendonca.jpg',name:'Lenny Mendonca',
+     title:'Senior Partner Emeritus, McKinsey & Company · Former Chief Economic Advisor to the Governor of California',state:'California',
+     bio:"Lenny Mendonca is senior partner emeritus of McKinsey & Company and a lecturer on inequality at Stanford's Graduate School of Business. He founded McKinsey's U.S. state and local public-sector practice, chaired the McKinsey Global Institute, and served a decade on the McKinsey Shareholder Council. He previously served as chief economic and business advisor to the Governor of California and chaired the California High-Speed Rail Authority. He is vice-chair of Western Governors University, chair emeritus of the Bay Area Council, and co-founder and chair of FuseCorps. He holds an MBA and a certificate in public management from Stanford and an AB, magna cum laude, in economics from Harvard."},
     {img:'img/team/larry-irving.jpg',name:'Larry Irving',
      title:'Former U.S. Assistant Secretary of Commerce · Internet Hall of Fame Inductee',state:'Washington, D.C.',
      bio:"Larry Irving is one of the architects of modern U.S. internet and telecommunications policy, credited with putting “the digital divide” on the national and global agenda. As Assistant Secretary of Commerce and head of the NTIA, he was a senior adviser to President Clinton and Vice President Gore and a principal architect of the administration's telecommunications, internet, and e-commerce policy, including the 1996 Telecommunications Act. He authored NTIA's landmark Falling Through the Net series, the first empirical research documenting the digital divide. In 2019 he became the first African American inducted into the Internet Hall of Fame. He chairs the board of PBS and serves on the boards of the North American Electric Reliability Corporation, The Texas Tribune, The Second City, and Logitix. He holds a B.A. from Northwestern and a J.D. from Stanford Law School."},
@@ -472,9 +362,6 @@
     {img:'img/team/steve-phillips.jpg',name:'Steve Phillips',
      title:'Founder, Democracy in Color · Author, Brown Is the New White',state:'California',
      bio:"Steve Phillips is a national civic leader, bestselling author, and columnist. He wrote the New York Times bestseller Brown Is the New White: How the Demographic Revolution Has Created a New American Majority, and is a columnist for The Guardian and The Nation and an opinion contributor to The New York Times. He hosts the podcast Democracy in Color with Steve Phillips and founded Democracy in Color, a media organization focused on civic participation and the evolving American electorate. A graduate of Stanford University and UC Law San Francisco, he practiced employment and public-interest law for many years and has appeared on NBC, CNN, MSNBC, and C-SPAN."},
-    {img:'img/team/lenny-mendonca.jpg',name:'Lenny Mendonca',
-     title:'Senior Partner Emeritus, McKinsey & Company · Former Chief Economic Advisor to the Governor of California',state:'California',
-     bio:"Lenny Mendonca is senior partner emeritus of McKinsey & Company and a lecturer on inequality at Stanford's Graduate School of Business. He founded McKinsey's U.S. state and local public-sector practice, chaired the McKinsey Global Institute, and served a decade on the McKinsey Shareholder Council. He previously served as chief economic and business advisor to the Governor of California and chaired the California High-Speed Rail Authority. He is vice-chair of Western Governors University, chair emeritus of the Bay Area Council, and co-founder and chair of FuseCorps. He holds an MBA and a certificate in public management from Stanford and an AB, magna cum laude, in economics from Harvard."},
     {img:'img/team/dan-schnur.jpg',name:'Dan Schnur',
      title:'Professor, UC Berkeley IGS · Pepperdine · USC Annenberg',state:'California',
      bio:"Dan Schnur is a professor at UC Berkeley's Institute of Governmental Studies, Pepperdine's Graduate School of Public Policy, and USC's Annenberg School of Communications, teaching politics, communications, and leadership. He writes regularly for AllSides and has been published in The New York Times, The Washington Post, The Wall Street Journal, and the Los Angeles Times. He was national director of communications for John McCain's 2000 presidential campaign and chief media spokesman for California Governor Pete Wilson, and co-founded the Voices of Reform project, which laid the groundwork for California's redistricting reform. He has advised the Gates, Hewlett, Broad, Pew, and Irvine foundations, and the Public Policy Institute of California, on K-12 and workforce issues. He is a graduate of American University."},
@@ -501,7 +388,7 @@
      bio:"Vivek Viswanathan is a fellow at the Stanford Institute for Economic Policy Research. He previously served as Special Assistant to the President and Senior Advisor to the Deputy Chief of Staff at the White House, and before that as a senior policy advisor on the White House National Economic Council. He served as senior counselor and senior budget and fiscal advisor to the Governor of California, and was a candidate for California State Treasurer in 2018. Born in Brooklyn to parents of Indian descent, he holds a summa cum laude degree from Harvard, an MPhil as a Henry Fellow from Cambridge, and JD and MBA degrees from Stanford."},
     {img:'img/team/pedro-arcain.jpg',name:'Pedro Arcain',
      title:'Lecturer, Stanford University · EU Regulatory & Public Affairs Lead, Amazon',state:'United Kingdom',
-     bio:"Pedro Arcain is a lecturer at Stanford University whose work explores the intersection of public policy, government, and public law — how institutional design improves governance, how informal networks and lobbying shape regulatory outcomes, and how regulatory approaches affect major infrastructure and technology projects. Before Stanford, he held postdoctoral fellowships at Oxford's Faculty of Law and Blavatnik School of Government, and at Harvard Kennedy School. He currently leads EU regulatory and public affairs at Amazon and previously served as Head of Policy at the UK energy regulator. He has also contributed to the Victor Nunes Leal Chair at Brazil's Supreme Court and the Democracy Program at Harvard's Ash Center. Pedro is a qualified lawyer in Brazil."},
+     bio:"Pedro Arcain is a lecturer at Stanford University whose work explores the intersection of public policy, government, and public law: how institutional design improves governance, how informal networks and lobbying shape regulatory outcomes, and how regulatory approaches affect major infrastructure and technology projects. Before Stanford, he held postdoctoral fellowships at Oxford's Faculty of Law and Blavatnik School of Government, and at Harvard Kennedy School. He currently leads EU regulatory and public affairs at Amazon and previously served as Head of Policy at the UK energy regulator. He has also contributed to the Victor Nunes Leal Chair at Brazil's Supreme Court and the Democracy Program at Harvard's Ash Center. Pedro is a qualified lawyer in Brazil."},
     {img:'img/team/michele-perez.jpg',name:'Michele Perez',
      title:'Former Assistant Deputy Secretary, U.S. Department of Housing and Urban Development · Former Managing Director, PolicyLink',state:'Washington, D.C.',
      bio:"Michele Perez is Chief of Community Engagement and Institutional Accountability at the National Community Reinvestment Coalition, where she designs strategies to elevate community voice, strengthen institutional accountability, and advance equitable investment practices. She was appointed Assistant Deputy Secretary at the U.S. Department of Housing and Urban Development's Office of Field Policy and Management in 2021, overseeing 64 regional and field offices nationwide, and later served as Managing Director at PolicyLink, leading place-based investment portfolios addressing systemic inequality, including the Bloomberg American Sustainable Cities initiative. She has also served as Chief Operating Officer of the Tahirih Justice Center, Vice President of Management and Administration at the U.S. International Development Finance Corporation, and in operations roles at the U.S. Department of Veterans Affairs. Raised in a Haitian and El Salvadoran immigrant household in Miami, she holds a bachelor's degree in human services from Cornell University and a master's degree in management from the Catholic University of America, and speaks Spanish, French, and Kreyòl."},
@@ -518,18 +405,46 @@
 
   const scrollEl=document.getElementById('peopleScroll');
   if(scrollEl){
-    scrollEl.innerHTML=PEOPLE.map((p,i)=>`
+    const cardsHTML=PEOPLE.map((p,i)=>`
       <button class="person" type="button" data-i="${i}">
         <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
-        <span class="pname">${esc(p.name)}</span>
-        ${p.title?`<span class="ptitle">${esc(p.title)}</span>`:`<span class="ptitle">Bio coming soon</span>`}
+        <span class="pbody">
+          <span class="pname">${esc(p.name)}</span>
+          ${p.title?`<span class="ptitle">${esc(p.title)}</span>`:`<span class="ptitle">Bio coming soon</span>`}
+        </span>
       </button>`).join('');
+    // duplicate the set once so the auto-scroll can wrap seamlessly (lots of advisors, so it never runs dry)
+    scrollEl.innerHTML=cardsHTML+cardsHTML;
 
     const prevBtn=document.getElementById('peoplePrev'), nextBtn=document.getElementById('peopleNext');
     const scrollByCard=dir=>{const card=scrollEl.querySelector('.person');
-      const dist=card?card.offsetWidth+18:200; scrollEl.scrollBy({left:dir*dist*2,behavior:'smooth'});};
-    prevBtn&&prevBtn.addEventListener('click',()=>scrollByCard(-1));
-    nextBtn&&nextBtn.addEventListener('click',()=>scrollByCard(1));
+      const dist=card?card.offsetWidth+16:280; scrollEl.scrollBy({left:dir*dist*2,behavior:'smooth'});};
+    prevBtn&&prevBtn.addEventListener('click',()=>{pauseAuto();scrollByCard(-1);});
+    nextBtn&&nextBtn.addEventListener('click',()=>{pauseAuto();scrollByCard(1);});
+
+    // auto-advancing marquee: slow continuous drift, pauses on interaction, off entirely under reduced motion
+    const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let setWidth=0, autoPaused=false, resumeTimer=null, rafId=null;
+    function measure(){ setWidth=scrollEl.scrollWidth/2; }
+    function pauseAuto(){
+      autoPaused=true;
+      if(resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer=setTimeout(()=>{autoPaused=false;},2200);
+    }
+    function tick(){
+      if(setWidth>0){
+        if(!autoPaused&&!reduceMotion) scrollEl.scrollLeft+=0.5;
+        if(scrollEl.scrollLeft>=setWidth) scrollEl.scrollLeft-=setWidth;
+        else if(scrollEl.scrollLeft<0) scrollEl.scrollLeft+=setWidth;
+      }
+      rafId=requestAnimationFrame(tick);
+    }
+    if(!reduceMotion){
+      requestAnimationFrame(()=>{ measure(); rafId=requestAnimationFrame(tick); });
+      window.addEventListener('resize',()=>measure());
+      ['mouseenter','touchstart','focusin'].forEach(ev=>scrollEl.addEventListener(ev,pauseAuto,{passive:true}));
+      ['wheel'].forEach(ev=>scrollEl.addEventListener(ev,pauseAuto,{passive:true}));
+    }
 
     const overlay=document.getElementById('pmodalOverlay');
     const mImg=document.getElementById('pmodalImg'), mName=document.getElementById('pmodalName'),

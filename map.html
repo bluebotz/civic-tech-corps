@@ -6,127 +6,157 @@
 <title>Civic Tech Corps · Recruiting pipeline</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#eef1f5;--panel:#ffffff;--line:#e4e7ec;--txt:#1f2937;--dim:#6b7280;
-    --accent:#111827;--hover:#f3f4f6;--tip:#111827;
-    --hbcu:#db2777;--elite:#4f46e5;--comm:#0d9488;--cand:#d97706;--field:#9aa6b8}
-  body.dark{--bg:#0b1020;--panel:#151c30;--line:#28324c;--txt:#dce4f2;--dim:#8a99b5;
-    --accent:#3b82f6;--hover:rgba(255,255,255,.06);--tip:#1f2942;--field:#5b6678}
+  :root{
+    --void:#eceef1; --stroke:#ffffff; --carbon:#ffffff; --obsidian:#09090b; --graphite:#e4e4e7; --smoke:#d4d4d8;
+    --ash:#a1a1aa; --fog:#71717a; --mist:#3f3f46; --bone:#18181b; --paper:#ffffff;
+    --lime:#e4f222; --green:#27a644; --red:#eb5757; --teal:#0891b2; --violet:#6366f1; --lavender:#8b5cf6; --ember:#ff5a00;
+    --hbcu:var(--violet); --elite:var(--teal); --comm:var(--green); --cand:var(--ember); --field:#9a9aa3;
+    --panel:rgba(255,255,255,.92); --line:var(--graphite);
+    --font:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  #map{position:absolute;inset:0;background:var(--bg)}
-  .leaflet-container{background:var(--bg);font-family:inherit}
+  html,body{margin:0;height:100%;background:var(--void);color:var(--mist);
+    font-family:var(--font);font-feature-settings:"cv01" on,"ss03" on,"zero" on;
+    letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+  #map{position:absolute;inset:0;background:var(--void)}
+  .leaflet-container{background:var(--void);font-family:inherit}
   .leaflet-interactive:focus{outline:none}
-  .panel{position:absolute;z-index:1000;background:var(--panel);border:1px solid var(--line);
-    border-radius:10px;box-shadow:0 1px 3px rgba(16,24,40,.1),0 6px 16px rgba(16,24,40,.1)}
-  #title{top:14px;left:50%;transform:translateX(-50%);padding:8px 18px;text-align:center;max-width:min(92vw,540px)}
-  #title b{font-size:14px;color:var(--txt)}#title div{font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.4}
-  #ctrl{top:14px;left:14px;padding:13px 14px;width:238px;font-size:12px;max-height:calc(100vh - 28px);overflow-y:auto}
+  .panel{position:absolute;z-index:1000;background:var(--panel);backdrop-filter:blur(14px);
+    border:.5px solid var(--line);border-radius:12px;box-shadow:rgba(9,9,11,.1) 0 4px 16px}
+  #title{top:14px;left:50%;transform:translateX(-50%);padding:9px 18px;text-align:center;max-width:min(92vw,540px)}
+  #title b{font-size:13px;font-weight:510;color:var(--ink);letter-spacing:-.01em}
+  #title div{font-size:11px;color:var(--fog);margin-top:2px;line-height:1.4}
+  #ctrl{top:14px;left:14px;padding:14px;width:238px;font-size:12px;max-height:calc(100vh - 28px);overflow-y:auto}
   .ctrl-head{display:flex;width:100%;align-items:center;justify-content:space-between;
-    background:transparent;border:0;cursor:pointer;padding:0;font:inherit;color:var(--txt)}
+    background:transparent;border:0;cursor:pointer;padding:0;font:inherit;color:var(--mist)}
   .ctrl-head h4{margin:0}
-  .ctrl-head .chev{color:var(--dim);font-size:12px;transition:transform .2s;flex:0 0 auto}
+  .ctrl-head .chev{color:var(--fog);font-size:11px;transition:transform .2s;flex:0 0 auto}
   #ctrl.collapsed .chev{transform:rotate(-90deg)}
   #ctrl.collapsed #ctrlBody{display:none}
-  h4{margin:0 0 6px;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1.1px;font-weight:600}
-  .lyr{display:flex;align-items:center;gap:8px;margin:2px 0;cursor:pointer;padding:3px 4px;border-radius:6px}
-  .lyr:hover{background:var(--hover)}.lyr input{accent-color:var(--accent)}
-  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
-  .barc{width:16px;height:0;border-top:2px dashed var(--cand);flex:0 0 auto}
-  .lyr .nm{flex:1 1 auto;min-width:0}
-  .lyr .n{color:var(--dim);font-variant-numeric:tabular-nums;font-size:11px;flex:0 0 auto}
-  .legmod{font-size:9px;color:var(--dim);margin:6px 0 2px;text-transform:uppercase;letter-spacing:1px}
-  hr{border:0;border-top:1px solid var(--line);margin:10px 0}
-  .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-  .segbtn{flex:1;cursor:pointer;border:0;background:var(--panel);color:var(--txt);padding:7px 0;font-size:11px;font-weight:500;font-family:inherit}
-  .segbtn+.segbtn{border-left:1px solid var(--line)}
-  .segbtn:hover{background:var(--hover)}.segbtn.on{background:var(--accent);color:#fff}
-  .sub{color:var(--dim);font-size:10px;line-height:1.45;margin-top:7px}
-  #cand{bottom:16px;right:14px;width:232px;padding:11px 13px;font-size:12px}
-  #cand h4{margin-bottom:5px}
-  .crow{display:flex;align-items:center;gap:8px;padding:6px 5px;border-radius:6px;cursor:pointer}
-  .crow:hover{background:var(--hover)}
-  .crow .cd{width:9px;height:9px;border-radius:50%;background:var(--cand);flex:0 0 auto;box-shadow:0 0 0 3px rgba(217,119,6,.18)}
-  .crow .cn{flex:1;font-weight:600}.crow .cs{color:var(--dim);font-size:11px}
-  #legend{bottom:16px;left:14px;padding:10px 13px;font-size:11px}
-  .leg{display:flex;align-items:center;gap:7px;margin:3px 0;color:var(--txt)}
-  .leg .sw{width:12px;height:12px;border-radius:50%}
-  .hint{color:var(--dim);font-size:10px;margin-top:8px;line-height:1.45}
-  .leaflet-popup-content-wrapper{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-  .leaflet-popup-tip{background:var(--panel);border:1px solid var(--line)}
-  .leaflet-popup-content{margin:12px 14px;font-size:12px;color:var(--txt);overflow-wrap:anywhere}
-  .leaflet-popup-close-button{color:var(--dim)!important}
-  .leaflet-tooltip{background:var(--tip);color:#fff;border:0;border-radius:6px;font-size:11px;padding:3px 7px;font-weight:500;box-shadow:none}
-  .leaflet-bar a{background:var(--panel);color:var(--txt);border-color:var(--line)}
-  .leaflet-control-attribution{background:rgba(255,255,255,.78)!important;color:#6b7280!important;font-size:9px}
-  body.dark .leaflet-control-attribution{background:rgba(11,16,32,.8)!important;color:#8a99b5!important}
-  /* intuitive glyph markers (civic buildings, schools) instead of plain dots */
+  h4{margin:0 0 8px;font-size:10px;color:var(--fog);text-transform:uppercase;letter-spacing:.1em;font-weight:510}
+  .lyr{display:flex;align-items:center;gap:8px;margin:1px 0;cursor:pointer;padding:5px 6px;border-radius:6px;color:var(--mist)}
+  .lyr:hover{background:rgba(9,9,11,.05)}
+  .lyr input{accent-color:var(--mist);width:13px;height:13px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+  .barc{width:16px;height:0;border-top:1.5px dashed var(--cand);flex:0 0 auto}
+  .lyr .nm{flex:1 1 auto;min-width:0;font-size:12.5px}
+  .lyr .n{color:var(--fog);font-variant-numeric:tabular-nums;font-size:11px;flex:0 0 auto;font-family:var(--mono)}
+  .legmod{font-size:9.5px;color:var(--fog);margin:8px 0 3px;text-transform:uppercase;letter-spacing:.08em}
+  hr{border:0;border-top:.5px solid var(--line);margin:11px 0}
+  .seg{display:flex;border:.5px solid var(--line);border-radius:6px;overflow:hidden}
+  .segbtn{flex:1;cursor:pointer;border:0;background:transparent;color:var(--fog);padding:7px 0;font-size:11.5px;font-weight:500;font-family:inherit;letter-spacing:-.01em}
+  .segbtn+.segbtn{border-left:.5px solid var(--line)}
+  .segbtn:hover{color:var(--mist)}
+  .segbtn.on{background:var(--obsidian);color:var(--paper)}
+  .sub{color:var(--fog);font-size:10.5px;line-height:1.5;margin-top:8px}
+  #cand{bottom:16px;right:14px;width:230px;padding:12px 13px;font-size:12px}
+  #cand h4{margin-bottom:6px}
+  .crow{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:6px;cursor:pointer}
+  .crow:hover{background:rgba(9,9,11,.05)}
+  .crow .cd{width:7px;height:7px;border-radius:50%;background:var(--cand);flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,90,0,.18)}
+  .crow .cn{flex:1;font-weight:510;font-size:12px;color:var(--bone)}
+  .crow .cs{color:var(--fog);font-size:10.5px;font-family:var(--mono)}
+  #legend{bottom:16px;left:14px;padding:11px 13px;font-size:11px}
+  .leg{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--mist);font-size:11.5px}
+  .leg .sw{width:7px;height:7px;border-radius:50%}
+  .hint{color:var(--fog);font-size:10.5px;margin-top:9px;line-height:1.5;max-width:210px}
+  .leaflet-popup-content-wrapper{background:var(--carbon);color:var(--mist);border:.5px solid var(--line);border-radius:12px;box-shadow:rgba(9,9,11,.14) 0 8px 28px}
+  .leaflet-popup-tip{background:var(--carbon);border:.5px solid var(--line)}
+  .leaflet-popup-content{margin:14px 16px;font-size:12px;color:var(--mist);overflow-wrap:anywhere}
+  .leaflet-popup-close-button{color:var(--fog)!important}
+  .leaflet-popup-close-button:hover{color:var(--ink)!important}
+  .leaflet-tooltip{background:var(--carbon);color:var(--bone);border:.5px solid var(--line);border-radius:6px;font-size:11px;padding:4px 8px;font-weight:500;box-shadow:rgba(9,9,11,.12) 0 2px 8px}
+  .leaflet-tooltip-top:before{border-top-color:var(--carbon)}
+  .leaflet-bar{border:none!important}
+  .leaflet-bar a{background:var(--panel)!important;color:var(--mist)!important;border-color:var(--line)!important;backdrop-filter:blur(14px)}
+  .leaflet-bar a:hover{background:var(--obsidian)!important;color:var(--paper)!important}
+  .leaflet-control-attribution{background:rgba(255,255,255,.75)!important;color:var(--fog)!important;font-size:9px}
+  .leaflet-control-attribution a{color:var(--fog)!important}
+
+  /* minimal markers: no emoji, dot and ring language */
   .gicon{background:transparent;border:0}
-  .gicon-badge{display:flex;align-items:center;justify-content:center;border-radius:50%;
-    border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.3);line-height:1;cursor:pointer}
-  /* flowing recruiting arcs */
+  .mdot{border-radius:50%;border:1.5px solid var(--stroke);display:block}
+  .mring{position:relative;display:flex;align-items:center;justify-content:center}
+  .mring .core{border-radius:50%;background:var(--cand);border:1.5px solid var(--stroke);position:relative;z-index:2;
+    box-shadow:0 2px 6px rgba(9,9,11,.25)}
+  .mring .pulse{position:absolute;border-radius:50%;background:var(--cand);opacity:.45;
+    animation:pulse 2.2s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.mring .pulse{animation:none;display:none}}
+
+  /* flowing recruiting arcs, colored glow per source type */
   .arc{stroke-dasharray:5 9;animation:flow 1s linear infinite}
   .arc.elite{stroke-dasharray:2 8;animation-duration:1.4s}
+  .arc.hbcu{}
   @keyframes flow{to{stroke-dashoffset:-14}}
-  @media(prefers-reduced-motion:reduce){.arc{animation:none;stroke-dasharray:none}}
+  @media(prefers-reduced-motion:reduce){.arc{animation:none;stroke-dasharray:none;filter:none}}
+
   /* candidate popup */
-  .pp .h{font-weight:700;font-size:14px}.pp .loc{color:var(--dim);font-size:11px;margin:1px 0 9px}
-  .pp .chip{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;
-    background:var(--hover);border:1px solid var(--line);color:var(--txt);letter-spacing:.2px}
-  .pp .fig{margin:2px 0 9px}.pp .fig b{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--cand)}
-  .pp .fig span{color:var(--dim);font-size:11px;margin-left:8px}
-  .pp .kv{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;margin:5px 0;padding-bottom:5px;border-bottom:1px solid var(--line)}
-  .pp .kv .k{color:var(--dim)}.pp .kv .v{text-align:right;font-weight:600}.pp .est{color:var(--dim);font-weight:400;font-size:10px}
-  .pp .race{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 5px}.pp .race span{display:block;height:100%}
-  .pp .rl{display:flex;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--dim)}.pp .rl i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:3px;vertical-align:-1px}
-  .pp .feeds{font-size:10.5px;color:var(--dim);margin-top:8px;line-height:1.5}
-  .pp .ctx{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.5}
-  .pp .why{font-size:11.5px;margin-top:9px;line-height:1.5;padding:8px 10px;background:var(--hover);border-radius:8px;border-left:2px solid var(--cand)}
+  .pp .h{font-weight:590;font-size:14px;color:var(--ink);letter-spacing:-.01em}
+  .pp .loc{color:var(--fog);font-size:11px;margin:2px 0 10px}
+  .pp .chip{display:inline-block;font-size:10px;font-weight:510;padding:2px 8px;border-radius:999px;
+    background:rgba(9,9,11,.04);border:.5px solid var(--line);color:var(--mist);letter-spacing:.01em}
+  .pp .fig{margin:3px 0 10px}
+  .pp .fig b{font-size:26px;font-weight:510;letter-spacing:-.02em;color:var(--ink);font-family:var(--mono)}
+  .pp .fig span{color:var(--fog);font-size:11px;margin-left:8px}
+  .pp .kv{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;margin:6px 0;padding-bottom:6px;border-bottom:.5px solid var(--line)}
+  .pp .kv .k{color:var(--fog)}.pp .kv .v{text-align:right;font-weight:510;color:var(--bone)}
+  .pp .feeds{font-size:10.5px;color:var(--fog);margin-top:9px;line-height:1.55}
+  .pp .ctx{font-size:11.5px;color:var(--mist);margin-top:9px;line-height:1.55}
+  .pp .why{font-size:11.5px;margin-top:10px;line-height:1.55;padding:9px 11px;background:rgba(9,9,11,.035);
+    border-radius:8px;border-left:2px solid var(--cand);color:var(--bone)}
   body.embed #title{display:none}
 
   /* tour */
-  .tourfab{left:50%;bottom:20px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;
-    font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:var(--cand);border:0;
-    display:flex;align-items:center;gap:8px;z-index:1100;box-shadow:0 10px 26px rgba(217,119,6,.35);
+  .tourfab{left:50%;bottom:20px;transform:translateX(-50%);padding:10px 20px;border-radius:999px;
+    font-size:13px;font-weight:510;letter-spacing:-.011em;cursor:pointer;color:#ffffff;background:var(--obsidian);border:0;
+    display:flex;align-items:center;gap:8px;z-index:1100;backdrop-filter:none;
+    box-shadow:inset 0 .5px 0 0 rgba(255,255,255,.3),0 4px 12px rgba(9,9,11,.25);
     font-family:inherit;white-space:nowrap}
-  .tourfab:hover{background:#c26c05}
-  #tourYear{top:14px;left:50%;transform:translateX(-50%);padding:9px 22px;font-family:Georgia,serif;
-    font-size:30px;font-weight:700;color:var(--txt);z-index:1100;opacity:0;transition:opacity .3s;pointer-events:none}
+  .tourfab:hover{filter:brightness(1.2)}
+  #tourYear{top:14px;left:50%;transform:translateX(-50%);padding:10px 24px;font-family:var(--mono);
+    font-size:30px;font-weight:500;color:var(--ink);z-index:1100;opacity:0;transition:opacity .3s;pointer-events:none;
+    letter-spacing:-.01em;font-variant-numeric:tabular-nums}
   #tourYear.show{opacity:1}
   .tourbar{left:50%;bottom:20px;transform:translateX(-50%);width:min(92vw,560px);padding:16px 18px;
     z-index:1100;display:flex;flex-direction:column;gap:12px}
   .tourbar[hidden]{display:none}
-  .tourtext{font-size:13px;line-height:1.55;color:var(--txt)}
+  .tourtext{font-size:13.5px;line-height:1.6;color:var(--mist)}
+  .tourtext b{color:var(--ink);font-weight:590}
   .tourrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .tourprog{display:flex;gap:5px}
-  .tourprog span{width:16px;height:3px;border-radius:2px;background:var(--line)}
+  .tourprog span{width:16px;height:2.5px;border-radius:2px;background:var(--line)}
   .tourprog span.on{background:var(--cand)}
   .tourbtns{display:flex;align-items:center;gap:8px}
-  .tbtn{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--txt);
-    border-radius:999px;padding:6px 14px;font-size:11.5px;font-weight:600;font-family:inherit}
-  .tbtn:hover{border-color:var(--cand);color:var(--cand)}
-  .tclose{border:0;background:transparent;color:var(--dim);font-size:19px;line-height:1;cursor:pointer;padding:2px 4px}
-  .tclose:hover{color:var(--txt)}
-  #tourLegend{bottom:16px;left:14px;padding:9px 13px;font-size:11px;max-width:220px;z-index:1100;
+  .tbtn{cursor:pointer;border:.5px solid var(--line);background:transparent;color:var(--mist);
+    border-radius:999px;padding:6px 14px;font-size:11.5px;font-weight:500;font-family:inherit}
+  .tbtn:hover{border-color:var(--fog);color:var(--ink)}
+  .tclose{border:0;background:transparent;color:var(--fog);font-size:19px;line-height:1;cursor:pointer;padding:2px 4px}
+  .tclose:hover{color:var(--ink)}
+  #tourLegend{bottom:16px;left:14px;padding:10px 13px;font-size:11px;max-width:220px;z-index:1100;
     display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px}
-  #tourLegend h4{flex-basis:100%;margin:0 0 2px}
+  #tourLegend h4{flex-basis:100%;margin:0 0 3px}
   #tourLegend .leg{margin:0;white-space:nowrap}
   body.touring .panel:not(.tourbar):not(#tourYear):not(#tourLegend){display:none!important}
   body.touring .tourfab{display:none}
+
 
   /* mobile */
   @media(max-width:660px){
     #cand{left:0;right:0;bottom:0;width:100%;border-radius:16px 16px 0 0;padding:10px 14px 12px}
     #candlist{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
     #candlist .crow{flex:0 0 auto;flex-direction:column;align-items:flex-start;gap:2px;
-      padding:7px 11px;background:var(--hover);border-radius:10px;min-width:108px}
+      padding:7px 11px;background:rgba(9,9,11,.05);border-radius:10px;min-width:108px}
     #candlist .crow .cn{font-size:11px;white-space:nowrap}
     #candlist .crow .cs{font-size:9.5px}
     #legend{display:none}
-    #ctrl{width:min(226px,58vw);font-size:11.5px;padding:11px 12px}
+    #ctrl{width:min(226px,58vw);font-size:11.5px;padding:12px}
     .tourfab{bottom:98px}
-    /* keep the tour's program legend out of the map's focal (southern) area on small screens */
     #tourLegend{top:56px;left:8px;right:8px;bottom:auto;max-width:none;padding:8px 10px;
       font-size:9.5px;gap:2px 10px}
     #tourLegend .dot,#tourLegend .sw{width:8px;height:8px}
@@ -136,8 +166,8 @@
 </head>
 <body>
 <div id="map"></div>
-<div id="title" class="panel"><b>Tapping the pipeline</b>
-  <div>Civic Tech Corps recruits technical talent from HBCUs and top schools, then channels it into the communities the field overlooks.</div></div>
+<div id="title" class="panel"><b>Mapping the gap</b>
+  <div>Six national fellowships place fellows nationwide. The South, especially communities under 500,000 people, gets almost none of them.</div></div>
 
 <div id="ctrl" class="panel">
   <button id="ctrlToggle" class="ctrl-head" type="button">
@@ -150,23 +180,20 @@
     <div id="pipeBlock">
       <h4>The pipeline</h4>
       <label class="lyr"><input type="checkbox" checked data-k="arcs"><span class="barc"></span><span class="nm">Recruiting connections</span></label>
-      <label class="lyr"><input type="checkbox" checked data-k="candidate"><span class="dot" style="background:var(--cand)"></span><span class="nm">Candidate communities</span></label>
+      <label class="lyr"><input type="checkbox" checked data-k="candidate"><span class="dot" style="background:var(--cand)"></span><span class="nm">Example communities</span></label>
       <label class="lyr"><input type="checkbox" checked data-k="hbcu"><span class="dot" style="background:var(--hbcu)"></span><span class="nm">HBCUs (technical degrees)</span></label>
       <label class="lyr"><input type="checkbox" checked data-k="elite"><span class="dot" style="background:var(--elite)"></span><span class="nm">Target recruiting schools</span></label>
       <label class="lyr"><input type="checkbox" data-k="community"><span class="dot" style="background:var(--comm)"></span><span class="nm">Council-manager communities</span></label>
       <hr>
       <h4>For comparison</h4>
       <label class="lyr"><input type="checkbox" checked data-k="placements"><span class="dot" style="background:var(--field)"></span><span class="nm">Where fellowships go today</span></label>
-      <div class="sub">The faint dots are 1,130 existing placements from six national fellowships. Notice how few reach the communities we target.</div>
+      <div class="sub">1,130 placements from six national fellowships. Notice how few land in the South, especially in smaller communities.</div>
     </div>
     <div id="felBlock" style="display:none">
       <h4>Fellowships</h4>
       <div id="felToggles"></div>
-      <div class="sub">Every placement from the six national fellowships, colored by program and sized by fellows. Click a dot to see who was placed there. Candidate communities stay marked in gold for comparison.</div>
+      <div class="sub">Six national fellowships, each colored by program. Click a dot to see who was placed there.</div>
     </div>
-    <hr>
-    <h4>Map theme</h4>
-    <div class="seg"><button class="segbtn on" id="tLight">Light</button><button class="segbtn" id="tDark">Dark</button></div>
   </div>
 </div>
 
@@ -195,39 +222,34 @@
 <script>
 (function(){
   const N=window.NET||{placements:[],hbcu:[],elite:[],community:[],candidate:[],arcs:[]};
-  const COL={hbcu:'#db2777',elite:'#4f46e5',community:'#0d9488',candidate:'#d97706',field:'#9aa6b8'};
-  const RACECOL={Black:'#0d9488',White:'#94a3b8',Hispanic:'#d97706',Asian:'#7c3aed'};
+  const COL={hbcu:'#7c3aed',elite:'#06b6d4',community:'#16a34a',candidate:'#ff5a00',field:'#9a9aa3'};
   const esc=s=>(''+s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
   const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':''+n;
 
   const US=[[8,-135],[54,-58]];
-  const tileL='https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-  const tileD='https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+  const tileURL='https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
   const map=L.map('map',{zoomControl:false,minZoom:4,maxZoom:12,maxBounds:US,maxBoundsViscosity:.3,
     renderer:L.canvas({padding:0.5})});
   map.fitBounds([[25.5,-124],[48.5,-67]],{padding:[8,8]});
   L.control.zoom({position:'topright'}).addTo(map);
-  let tile=L.tileLayer(tileL,{subdomains:'abcd',minZoom:4,maxZoom:12,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
+  L.tileLayer(tileURL,{minZoom:4,maxZoom:12,attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
 
   const groups={placements:L.layerGroup(),arcs:L.layerGroup(),community:L.layerGroup(),
                 hbcu:L.layerGroup(),elite:L.layerGroup(),candidate:L.layerGroup()};
 
-  // fellowship placements (faint field backdrop)
+  // fellowship placements (faint field backdrop, the noise the site argues against)
   N.placements.forEach(p=>{
-    L.circleMarker([p[0],p[1]],{radius:2+Math.min(4,Math.sqrt(p[2])/2.4),stroke:false,
-      fill:true,fillColor:COL.field,fillOpacity:.5}).addTo(groups.placements);
+    L.circleMarker([p[0],p[1]],{radius:1+Math.min(2.2,Math.sqrt(p[2])/3.4),stroke:false,
+      fill:true,fillColor:COL.field,fillOpacity:.4}).addTo(groups.placements);
   });
 
-  // recruiting arcs (school -> community), curved + flowing — kept on their own SVG renderer so the
-  // CSS dash-flow animation still works even though the rest of the map draws on canvas for performance
-  // generous padding so cross-country arcs (e.g. Stanford, MIT) still render when zoomed tight on the South —
-  // otherwise Leaflet culls SVG paths that fall outside the renderer's padded viewport bounds
+  // recruiting arcs (school -> community), curved + flowing, own SVG renderer so CSS glow/dash-flow still works
   const arcRenderer=L.svg({padding:8});
   function arc(a,b,k,maxOffDeg){
     const dLat=b[0]-a[0], dLon=b[1]-a[1], dist=Math.hypot(dLat,dLon)||1;
-    let pl=-dLon/dist, po=dLat/dist;             // perpendicular (lat,lon)
-    if(po<0){ pl=-pl; po=-po; }                  // always bow north, regardless of travel direction
-    const off=Math.min(dist*k, maxOffDeg);        // cap the bow so long cross-country arcs don't swing wildly
+    let pl=-dLon/dist, po=dLat/dist;
+    if(po<0){ pl=-pl; po=-po; }
+    const off=Math.min(dist*k, maxOffDeg);
     const c=[(a[0]+b[0])/2+pl*off, (a[1]+b[1])/2+po*off];
     const pts=[]; for(let i=0;i<=28;i++){ const t=i/28, u=1-t;
       pts.push([u*u*a[0]+2*u*t*c[0]+t*t*b[0], u*u*a[1]+2*u*t*c[1]+t*t*b[1]]); }
@@ -235,40 +257,48 @@
   }
   N.arcs.forEach(A=>{
     const isLocal=A.t==='hbcu';
-    L.polyline(arc(A.a,A.b,isLocal?0.18:0.09,isLocal?1.2:3.5),{color:COL[A.t],weight:isLocal?1.9:1.4,
-      opacity:isLocal?.55:.4,className:'arc '+A.t,renderer:arcRenderer}).addTo(groups.arcs);
+    L.polyline(arc(A.a,A.b,isLocal?0.18:0.09,isLocal?1.2:3.5),{color:COL[A.t],weight:isLocal?1.7:1.3,
+      opacity:isLocal?.7:.55,className:'arc '+A.t,renderer:arcRenderer}).addTo(groups.arcs);
   });
 
-  // council-manager communities
-  // intuitive marker shapes: a civic-building glyph for government jurisdictions, a graduation cap for schools
-  function glyphIcon(emoji,color,size){
+  // minimal marker language: dots and rings, no glyph icons
+  function dotIcon(color,size,glow){
+    const g=glow?'box-shadow:0 2px 5px rgba(9,9,11,.25)':'';
     return L.divIcon({className:'gicon',
-      html:`<span class="gicon-badge" style="background:${color};width:${size}px;height:${size}px;font-size:${Math.round(size*.58)}px">${emoji}</span>`,
+      html:`<span class="mdot" style="width:${size}px;height:${size}px;background:${color};${g}"></span>`,
       iconSize:[size,size],iconAnchor:[size/2,size/2],popupAnchor:[0,-size/2-2]});
   }
+  function ringIcon(color,coreSize){
+    const pulse=Math.round(coreSize*1.7);
+    return L.divIcon({className:'gicon',
+      html:`<span class="mring" style="width:${pulse}px;height:${pulse}px">
+              <span class="pulse" style="width:${coreSize}px;height:${coreSize}px;background:${color}"></span>
+              <span class="core" style="width:${coreSize}px;height:${coreSize}px;background:${color};box-shadow:0 2px 6px rgba(9,9,11,.25)"></span>
+            </span>`,
+      iconSize:[pulse,pulse],iconAnchor:[pulse/2,pulse/2],popupAnchor:[0,-pulse/2-2]});
+  }
+
   N.community.forEach(c=>{
-    L.circleMarker([c.lat,c.lon],{radius:3+Math.sqrt(c.pop)/62,color:COL.community,weight:1,
+    L.circleMarker([c.lat,c.lon],{radius:Math.min(6,2+Math.sqrt(c.pop)/110),color:COL.community,weight:1,
       fill:true,fillColor:COL.community,fillOpacity:.5})
       .bindTooltip(`${c.name}, ${c.state} · ${c.pop.toLocaleString()}`)
-      .bindPopup(`<div><b style="font-size:13px">${esc(c.name)}, ${esc(c.state)}</b>
-        <div style="color:var(--dim);font-size:11px;margin-top:2px">Council-manager government · pop. ${c.pop.toLocaleString()}</div></div>`).addTo(groups.community);
+      .bindPopup(`<div><b style="font-size:13px;color:var(--ink)">${esc(c.name)}, ${esc(c.state)}</b>
+        <div style="color:var(--fog);font-size:11px;margin-top:2px">Council-manager government · pop. ${c.pop.toLocaleString()}</div></div>`).addTo(groups.community);
   });
-  // schools
   N.hbcu.forEach(u=>{
-    L.marker([u.lat,u.lon],{icon:glyphIcon('&#127891;',COL.hbcu,24)})
+    L.marker([u.lat,u.lon],{icon:dotIcon(COL.hbcu,7,true)})
       .bindTooltip(u.name)
-      .bindPopup(`<div style="max-width:240px"><b style="font-size:13px">${esc(u.name)}</b>
-        <div style="color:var(--dim);font-size:11px;margin:1px 0 6px">HBCU · ${esc(u.city)}, ${esc(u.state)}</div>
+      .bindPopup(`<div style="max-width:240px"><b style="font-size:13px;color:var(--ink)">${esc(u.name)}</b>
+        <div style="color:var(--fog);font-size:11px;margin:1px 0 6px">HBCU · ${esc(u.city)}, ${esc(u.state)}</div>
         <div style="font-size:11.5px">${esc(u.prog)}</div></div>`).addTo(groups.hbcu);
   });
   N.elite.forEach(u=>{
-    L.marker([u.lat,u.lon],{icon:glyphIcon('&#127891;',COL.elite,21)})
+    L.marker([u.lat,u.lon],{icon:dotIcon(COL.elite,6,true)})
       .bindTooltip(u.name)
-      .bindPopup(`<div><b style="font-size:13px">${esc(u.name)}</b>
-        <div style="color:var(--dim);font-size:11px">Target recruiting · ${esc(u.city)}, ${esc(u.state)}</div></div>`).addTo(groups.elite);
+      .bindPopup(`<div><b style="font-size:13px;color:var(--ink)">${esc(u.name)}</b>
+        <div style="color:var(--fog);font-size:11px">Target recruiting · ${esc(u.city)}, ${esc(u.state)}</div></div>`).addTo(groups.elite);
   });
 
-  // feeder-school labels per candidate (from arcs)
   const feeders={};
   N.arcs.forEach(A=>{ (feeders[A.c]=feeders[A.c]||[]).push(A.s); });
   function candPopup(c){
@@ -281,35 +311,36 @@
       <div class="kv"><span class="k">Who it hit</span><span class="v">${esc(c.black)}</span></div>
       <div class="ctx">${esc(c.headline)}</div>
       <div class="why">${esc(c.takeaway)}</div>
-      <div class="feeds"><b style="color:var(--txt)">Recruit from:</b> ${fd}</div>
+      <div class="feeds"><b style="color:var(--mist)">Illustrative feeder schools:</b> ${fd}</div>
     </div>`;
   }
   const candMarkers={};
   N.candidate.forEach(c=>{
-    const m=L.marker([c.lat,c.lon],{icon:glyphIcon('&#127963;',COL.candidate,30),zIndexOffset:1000})
+    const m=L.marker([c.lat,c.lon],{icon:ringIcon(COL.candidate,9),zIndexOffset:1000})
       .bindTooltip(`${esc(c.label||c.name)}`)
       .bindPopup(candPopup(c),{maxWidth:300,maxHeight:Math.round(innerHeight*0.72),
         autoPanPaddingTopLeft:[24,96],autoPanPaddingBottomRight:[24,28]});
     m.addTo(groups.candidate); candMarkers[c.name]=m;
   });
 
-  // ---- existing fellowships: granular per-program detail view ----
-  const sources=N.sources||[], colors=N.colors||[], model=N.model||{};
+  // ---- existing fellowships: muted "field noise" palette. our pipeline is the only vivid signal on this map ----
+  const sources=N.sources||[], model=N.model||{};
+  const colors=sources.map((_,i)=>['#6366f1','#06b6d4','#22c55e','#eab308','#ec4899','#3b82f6'][i%6]);
   const felGroups=sources.map(()=>L.layerGroup());
   const felActive=new Set(sources.map((_,i)=>i));
-  const felR=n=>Math.min(16,3+2.2*Math.sqrt(n)), felCount=sources.map(()=>0);
+  const felR=n=>Math.min(8,1.6+0.9*Math.sqrt(n)), felCount=sources.map(()=>0);
   let MODE='pipe';
   function felPopup(p){
     const rows=p.f.slice(0,80).map(f=>{const meta=[f[1],f[2]].filter(Boolean).join(' · ');
-      return `<div style="margin:2px 0"><b>${esc(f[0])}</b><br><span style="color:var(--dim);font-size:11px">${esc(meta)}</span></div>`;}).join('');
-    return `<div style="max-width:280px;overflow-wrap:anywhere"><b style="font-size:13px">${esc(p.label)}</b>
-      <div style="color:${colors[p.s]};font-size:11px;margin:1px 0 5px">${esc(sources[p.s])} · ${p.f.length} fellow(s)</div>
+      return `<div style="margin:3px 0"><b style="color:var(--bone)">${esc(f[0])}</b><br><span style="color:var(--fog);font-size:11px">${esc(meta)}</span></div>`;}).join('');
+    return `<div style="max-width:280px;overflow-wrap:anywhere"><b style="font-size:13px;color:var(--ink)">${esc(p.label)}</b>
+      <div style="color:${colors[p.s]};font-size:11px;margin:1px 0 6px">${esc(sources[p.s])} · ${p.f.length} fellow(s)</div>
       <div style="max-height:min(44vh,240px);overflow-y:auto;padding-right:4px">${rows}</div></div>`;
   }
   const YEAR_MIN=1989, YEAR_MAX=2025;
-  const tourMarkers=[]; // {m, s, n, year} — one per fellowship placement dot, for the year-over-year tour
+  const tourMarkers=[];
   (N.fellows||[]).forEach(p=>{ felCount[p.s]+=p.f.length;
-    const m=L.circleMarker([p.lat,p.lon],{radius:felR(p.f.length),color:'#fff',weight:1,fill:true,fillColor:colors[p.s],fillOpacity:.82})
+    const m=L.circleMarker([p.lat,p.lon],{radius:felR(p.f.length),color:'#ffffff',weight:1,fill:true,fillColor:colors[p.s],fillOpacity:.85})
       .bindTooltip(`${p.label} · ${p.f.length} ${sources[p.s]}`)
       .bindPopup(felPopup(p),{maxWidth:300,maxHeight:Math.round(innerHeight*0.7),autoPanPaddingTopLeft:[24,96],autoPanPaddingBottomRight:[24,28]})
       .addTo(felGroups[p.s]);
@@ -318,9 +349,9 @@
   });
   const totalFellowsCount=tourMarkers.reduce((s,t)=>s+t.n,0);
 
-  // ---- deep south state borders (Alabama, Georgia, Louisiana, Mississippi, Tennessee, Texas), fetched once and cached ----
+  // ---- deep south state borders, fetched once and cached ----
   const SOUTH_STATES=['Alabama','Georgia','Louisiana','Mississippi','Tennessee','Texas'];
-  const SOUTH_FALLBACK_BOUNDS=[[25.6,-106.7],[37.1,-80.7]]; // rough box if the boundary fetch fails
+  const SOUTH_FALLBACK_BOUNDS=[[25.6,-106.7],[37.1,-80.7]];
   let southGeo=null, southGeoPromise=null;
   function loadSouthGeo(){
     if(southGeoPromise) return southGeoPromise;
@@ -354,7 +385,7 @@
     if(southGeo) return southGeo.features.some(f=>pointInGeom(lat,lon,f.geometry));
     return inSouthBox(lat,lon);
   }
-  loadSouthGeo(); // kick off early so it's likely ready by the time the tour needs it
+  loadSouthGeo();
   (function(){const bm={}; sources.forEach((s,i)=>{(bm[model[s]]=bm[model[s]]||[]).push(i);});
     let h=''; for(const mod in bm){ h+=`<div class="legmod">${mod}</div>`;
       bm[mod].forEach(i=>{h+=`<label class="lyr"><input type="checkbox" checked data-fs="${i}"><span class="dot" style="background:${colors[i]}"></span><span class="nm">${esc(sources[i])}</span><span class="n">${felCount[i]}</span></label>`;});}
@@ -369,13 +400,12 @@
     let h;
     if(fel){
       h=sources.map((s,i)=>`<div class="leg"><span class="sw" style="background:${colors[i]}"></span>${esc(s)}</div>`).join('')
-       +`<div class="leg"><span class="sw" style="background:${COL.candidate}"></span>Featured community</div>`
-       +`<div class="hint">Dot size = fellows placed there. Click a dot for their names. Toggle programs at left.</div>`;
+       +`<div class="hint">Dot size = fellows placed there. Click a dot for their names.</div>`;
     }else{
-      h=[['candidate','Candidate community'],['community','Council-manager community'],['hbcu','HBCU with technical degrees'],['elite','Target recruiting school'],['field','Existing fellowship placement']]
+      h=[['candidate','Example community'],['community','Council-manager community'],['hbcu','HBCU with technical degrees'],['elite','Target recruiting school'],['field','Existing fellowship placement']]
         .map(([k,l])=>`<div class="leg"><span class="sw" style="background:${COL[k]}"></span>${l}</div>`).join('')
        +`<div class="leg"><span class="barc" style="width:14px;border-top-color:var(--cand)"></span>Recruiting connection</div>`
-       +`<div class="hint">Flowing lines show talent recruited into each community. Click a candidate for the full profile.</div>`;
+       +`<div class="hint">Flowing lines illustrate what a Southern recruiting pipeline could look like.</div>`;
     }
     document.getElementById('legend').innerHTML=h;
   }
@@ -396,9 +426,10 @@
     document.getElementById('vPipe').classList.toggle('on',!fel);
     pipeKeys.forEach(k=>map.removeLayer(groups[k]));
     felGroups.forEach(g=>map.removeLayer(g));
-    if(fel){ felGroups.forEach((g,i)=>{if(felActive.has(i))g.addTo(map);}); groups.candidate.addTo(map); }
+    if(fel){ felGroups.forEach((g,i)=>{if(felActive.has(i))g.addTo(map);}); map.removeLayer(groups.candidate); }
     else{ pipeKeys.forEach(k=>{const cb=document.querySelector(`#pipeBlock input[data-k="${k}"]`); if(!cb||cb.checked)groups[k].addTo(map);});
       const cc=document.querySelector('#pipeBlock input[data-k="candidate"]'); if(!cc||cc.checked)groups.candidate.addTo(map); }
+    document.getElementById('cand').style.display=fel?'none':'';
     updateLegend(fel);
   }
   document.getElementById('vPipe').addEventListener('click',()=>setMode('pipe'));
@@ -414,21 +445,15 @@
 
   updateLegend(false);
 
-  function setTheme(d){document.body.classList.toggle('dark',d);tile.setUrl(d?tileD:tileL);
-    document.getElementById('tDark').classList.toggle('on',d);document.getElementById('tLight').classList.toggle('on',!d);}
-  document.getElementById('tLight').addEventListener('click',()=>setTheme(false));
-  document.getElementById('tDark').addEventListener('click',()=>setTheme(true));
-
   const ctrlEl=document.getElementById('ctrl');
   document.getElementById('ctrlToggle').addEventListener('click',()=>ctrlEl.classList.toggle('collapsed'));
   if(matchMedia('(max-width:660px)').matches) ctrlEl.classList.add('collapsed');
   const qs=new URLSearchParams(location.search);
   if(qs.get('embed')==='1'||qs.get('title')==='0') document.body.classList.add('embed');
-  if(qs.get('theme')==='dark') setTheme(true);
 
   // ---- guided tour: existing fellowships, year by year -> the Southern gap -> walk through our pipeline ----
   const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tourR=n=>Math.min(7,1.5+0.9*Math.sqrt(n)); // deliberately smaller than the interactive felR sizing
+  const tourR=n=>Math.min(7,1.5+0.9*Math.sqrt(n));
   const tourFab=document.getElementById('tourFab'), tourBar=document.getElementById('tourBar'),
     tourText=document.getElementById('tourText'), tourProg=document.getElementById('tourProg'),
     tourYearEl=document.getElementById('tourYear'), tourNextBtn=document.getElementById('tourNext'),
@@ -458,13 +483,13 @@
   }
   function hideTourLegend(){ tourLegendEl.style.display='none'; }
   function resetTourMarkers(){
-    tourMarkers.forEach(t=>t.m.setStyle({fillOpacity:.82, fillColor:colors[t.s], radius:felR(t.n)}));
+    tourMarkers.forEach(t=>t.m.setStyle({fillOpacity:.75, fillColor:colors[t.s], radius:felR(t.n)}));
   }
   async function ensureSouthLayer(){
     await loadSouthGeo();
     return southGeo
-      ? L.geoJSON(southGeo,{style:{color:COL.candidate,weight:2,dashArray:'5 6',fill:true,fillColor:COL.candidate,fillOpacity:.05},interactive:false})
-      : L.rectangle(SOUTH_FALLBACK_BOUNDS,{color:COL.candidate,weight:2,dashArray:'5 6',fill:true,fillColor:COL.candidate,fillOpacity:.05,interactive:false});
+      ? L.geoJSON(southGeo,{style:{color:COL.candidate,weight:1.5,dashArray:'5 6',fill:true,fillColor:COL.candidate,fillOpacity:.05},interactive:false})
+      : L.rectangle(SOUTH_FALLBACK_BOUNDS,{color:COL.candidate,weight:1.5,dashArray:'5 6',fill:true,fillColor:COL.candidate,fillOpacity:.05,interactive:false});
   }
   function finishTour(){
     tourRunning=false;
@@ -499,13 +524,13 @@
     if(!tourRunning) return;
 
     if(REDUCE){
-      tourMarkers.forEach(t=>t.m.setStyle({fillOpacity:.85, radius:tourR(t.n)}));
+      tourMarkers.forEach(t=>t.m.setStyle({fillOpacity:.8, radius:tourR(t.n)}));
     }else{
       tourYearEl.classList.add('show');
       for(let y=YEAR_MIN;y<=YEAR_MAX;y++){
         if(!tourRunning) return;
         tourYearEl.textContent=y;
-        tourMarkers.filter(t=>t.year===y).forEach(t=>t.m.setStyle({fillOpacity:.85, radius:tourR(t.n)}));
+        tourMarkers.filter(t=>t.year===y).forEach(t=>t.m.setStyle({fillOpacity:.8, radius:tourR(t.n)}));
         await delay(y<2010?75:(y<2018?130:220));
       }
       tourYearEl.classList.remove('show');
@@ -516,7 +541,6 @@
     await delay(REDUCE?300:2800);
     if(!tourRunning) return;
 
-    // ---- the Southern gap: fly and settle first, then draw the state borders (avoids the flight-vs-redraw jank) ----
     southLayer=await ensureSouthLayer();
     if(!tourRunning) return;
     const southBounds=southLayer.getBounds();
@@ -525,33 +549,29 @@
     southLayer.addTo(map);
     const southCount=(N.fellows||[]).reduce((s,p)=>s+(pointInSouth(p.lat,p.lon)?p.f.length:0),0);
     const southPct=Math.max(1, Math.round(100*southCount/totalFellowsCount));
-    setTourText(`<b>Only ${southPct}% of them ever reach Alabama, Georgia, Louisiana, Mississippi, Tennessee, or Texas</b> — look how little of that talent has touched the Deep South.`,1);
+    setTourText(`<b>Only ${southPct}% of them ever reach Alabama, Georgia, Louisiana, Mississippi, Tennessee, or Texas.</b> Look how little of that talent has touched the Deep South.`,1);
     await delay(REDUCE?300:3400);
     if(!tourRunning) return;
 
-    // ---- the five jurisdictions ----
     hideTourLegend();
-    tourMarkers.forEach(t=>t.m.setStyle({fillColor:COL.field, fillOpacity:.3}));
+    tourMarkers.forEach(t=>t.m.setStyle({fillColor:COL.field, fillOpacity:.25}));
     groups.candidate.addTo(map);
-    setTourText(`<b>These are the five jurisdictions we're focused on:</b> Prichard, Jefferson County, Jackson, Mason, and Stonecrest.`,2);
+    setTourText(`<b>Here are five Southern communities that show what's at stake:</b> Prichard, Jefferson County, Jackson, Mason, and Stonecrest.`,2);
     await delay(REDUCE?300:3200);
     if(!tourRunning) return;
 
-    // ---- recruiting from local HBCUs ----
     groups.hbcu.addTo(map);
-    setTourText(`<b>We recruit directly from the region's HBCU network</b> — the technical talent already rooted in the South.`,3);
+    setTourText(`<b>A Southern pipeline could recruit directly from the region's HBCU network,</b> technical talent already rooted in the South.`,3);
     await delay(REDUCE?300:3000);
     if(!tourRunning) return;
 
-    // ---- the broader top-school network ----
     groups.elite.addTo(map);
     setTourText(`<b>...and from the country's top technical schools</b>, broadening the pipeline beyond the region alone.`,4);
     await delay(REDUCE?300:3000);
     if(!tourRunning) return;
 
-    // ---- draw the recruiting lines ----
     groups.arcs.addTo(map);
-    setTourText(`<b>Here's how it connects.</b> Recruiting pipelines flowing directly into the five communities that need them most — that's the gap Civic Tech Corps is built to close.`,5);
+    setTourText(`<b>Here's what it could look like connected:</b> an illustrative pipeline reaching the kind of communities the South can't currently attract.`,5);
     await delay(REDUCE?300:4200);
     if(!tourRunning) return;
 
