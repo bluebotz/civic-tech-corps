@@ -94,7 +94,7 @@
   .arc.elite{stroke-dasharray:2 8;animation-duration:1.4s}
   .arc.hbcu{}
   @keyframes flow{to{stroke-dashoffset:-14}}
-  @media(prefers-reduced-motion:reduce){.arc{animation:none;stroke-dasharray:none;filter:none}}
+  @media(prefers-reduced-motion:reduce){.arc{animation-duration:2.4s}.arc.elite{animation-duration:3s}}
 
   /* candidate popup */
   .pp .h{font-weight:590;font-size:14px;color:var(--ink);letter-spacing:-.01em}
@@ -188,7 +188,6 @@
       <label class="lyr"><input type="checkbox" checked data-k="candidate"><span class="dot" style="background:var(--cand)"></span><span class="nm">Example communities</span></label>
       <label class="lyr"><input type="checkbox" checked data-k="hbcu"><span class="dot" style="background:var(--hbcu)"></span><span class="nm">HBCUs (technical degrees)</span></label>
       <label class="lyr"><input type="checkbox" checked data-k="elite"><span class="dot" style="background:var(--elite)"></span><span class="nm">Target recruiting schools</span></label>
-      <label class="lyr"><input type="checkbox" data-k="community"><span class="dot" style="background:var(--comm)"></span><span class="nm">Council-manager communities</span></label>
       <hr>
       <h4>For comparison</h4>
       <label class="lyr"><input type="checkbox" checked data-k="placements"><span class="dot" style="background:var(--field)"></span><span class="nm">Where fellowships go today</span></label>
@@ -224,8 +223,8 @@
   </div>
 </div>
 
-<script src="network_data.js"></script>
-<script src="south_data.js"></script>
+<script src="network_data.js?v=20261207"></script>
+<script src="south_data.js?v=20261207"></script>
 <script>
 (function(){
   const N=window.NET||{placements:[],hbcu:[],elite:[],community:[],candidate:[],arcs:[]};
@@ -285,13 +284,6 @@
       iconSize:[pulse,pulse],iconAnchor:[pulse/2,pulse/2],popupAnchor:[0,-pulse/2-2]});
   }
 
-  N.community.forEach(c=>{
-    L.circleMarker([c.lat,c.lon],{radius:Math.min(6,2+Math.sqrt(c.pop)/110),color:COL.community,weight:1,
-      fill:true,fillColor:COL.community,fillOpacity:.5})
-      .bindTooltip(`${c.name}, ${c.state} · ${c.pop.toLocaleString()}`)
-      .bindPopup(`<div><b style="font-size:13px;color:var(--ink)">${esc(c.name)}, ${esc(c.state)}</b>
-        <div style="color:var(--fog);font-size:11px;margin-top:2px">Council-manager government · pop. ${c.pop.toLocaleString()}</div></div>`).addTo(groups.community);
-  });
   N.hbcu.forEach(u=>{
     L.marker([u.lat,u.lon],{icon:dotIcon(COL.hbcu,7,true)})
       .bindTooltip(u.name)
@@ -409,7 +401,7 @@
       h=sources.map((s,i)=>`<div class="leg"><span class="sw" style="background:${colors[i]}"></span>${esc(s)}</div>`).join('')
        +`<div class="hint">Dot size = fellows placed there. Click a dot for their names.</div>`;
     }else{
-      h=[['candidate','Example community'],['community','Council-manager community'],['hbcu','HBCU with technical degrees'],['elite','Target recruiting school'],['field','Existing fellowship placement']]
+      h=[['candidate','Example community'],['hbcu','HBCU with technical degrees'],['elite','Target recruiting school'],['field','Existing fellowship placement']]
         .map(([k,l])=>`<div class="leg"><span class="sw" style="background:${COL[k]}"></span>${l}</div>`).join('')
        +`<div class="leg"><span class="barc" style="width:14px;border-top-color:var(--cand)"></span>Recruiting connection</div>`
        +`<div class="hint">Flowing lines illustrate what a Southern recruiting pipeline could look like.</div>`;
@@ -418,8 +410,8 @@
   }
 
   // ---- mode switch ----
-  const pipeKeys=['placements','arcs','community','hbcu','elite'];
-  ['placements','arcs','community','hbcu','elite','candidate'].forEach(k=>{
+  const pipeKeys=['placements','arcs','hbcu','elite'];
+  ['placements','arcs','hbcu','elite','candidate'].forEach(k=>{
     const cb=document.querySelector(`#pipeBlock input[data-k="${k}"]`);
     if(!cb||cb.checked) groups[k].addTo(map);
   });
@@ -459,7 +451,7 @@
   if(qs.get('embed')==='1'||qs.get('title')==='0') document.body.classList.add('embed');
 
   // ---- guided tour: where fellowships go -> the rural South's need -> the gap -> HBCUs -> top schools -> communities they would feed ----
-  const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const REDUCE=false; // the reader starts the tour and advances it with Next, so its animations always play
   const tourR=n=>Math.min(7,1.5+0.9*Math.sqrt(n));
   const tourFab=document.getElementById('tourFab'), tourBar=document.getElementById('tourBar'),
     tourText=document.getElementById('tourText'), tourProg=document.getElementById('tourProg'),
