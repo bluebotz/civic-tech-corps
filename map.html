@@ -142,7 +142,12 @@
     display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px}
   #tourLegend h4{flex-basis:100%;margin:0 0 3px}
   #tourLegend .leg{margin:0;white-space:nowrap}
-  body.touring .panel:not(.tourbar):not(#tourYear):not(#tourLegend){display:none!important}
+  #tourCount{top:14px;left:14px;padding:14px 18px;z-index:1100;min-width:240px;display:none}
+  #tourCount h4{margin:0 0 6px}
+  #tourCount .num{font-size:34px;font-weight:650;letter-spacing:-.025em;color:var(--ink);line-height:1.05;font-variant-numeric:tabular-nums}
+  #tourCount .num em{font-style:normal;color:var(--cand)}
+  #tourCount .lbl{font-size:12px;color:var(--mist);margin-top:5px}
+  body.touring .panel:not(.tourbar):not(#tourYear):not(#tourLegend):not(#tourCount){display:none!important}
   body.touring .tourfab{display:none}
 
 
@@ -207,6 +212,7 @@
 <button id="tourFab" class="panel tourfab" type="button">&#9654; Show me how it works</button>
 <div id="tourYear" class="panel"></div>
 <div id="tourLegend" class="panel" style="display:none"></div>
+<div id="tourCount" class="panel"><h4 id="tcLabel"></h4><div class="num" id="tcNum"></div><div class="lbl" id="tcSub"></div></div>
 <div id="tourBar" class="panel tourbar" hidden>
   <div class="tourtext" id="tourText"></div>
   <div class="tourrow">
@@ -219,6 +225,7 @@
 </div>
 
 <script src="network_data.js"></script>
+<script src="south_data.js"></script>
 <script>
 (function(){
   const N=window.NET||{placements:[],hbcu:[],elite:[],community:[],candidate:[],arcs:[]};
@@ -451,7 +458,7 @@
   const qs=new URLSearchParams(location.search);
   if(qs.get('embed')==='1'||qs.get('title')==='0') document.body.classList.add('embed');
 
-  // ---- guided tour: existing fellowships, year by year -> the Southern gap -> walk through our pipeline ----
+  // ---- guided tour: existing fellowships -> the rural South -> the counties fellowships never reach -> Civic Tech Corps ----
   const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tourR=n=>Math.min(7,1.5+0.9*Math.sqrt(n));
   const tourFab=document.getElementById('tourFab'), tourBar=document.getElementById('tourBar'),
@@ -500,10 +507,34 @@
     tourYearEl.classList.remove('show');
     hideTourLegend();
     if(southLayer){map.removeLayer(southLayer); southLayer=null;}
+    clearSouth();
     felGroups.forEach(g=>map.removeLayer(g));
     resetTourMarkers();
     setMode('pipe');
     map.flyToBounds([[25.5,-124],[48.5,-67]],{padding:[8,8],duration:1.2});
+  }
+
+  // ---- rural South layers (same data and beats as the Civic Tech Corps video) ----
+  const S=window.SOUTH||null;
+  const tcEl=document.getElementById('tourCount'), tcLabel=document.getElementById('tcLabel'),
+    tcNum=document.getElementById('tcNum'), tcSub=document.getElementById('tcSub');
+  let countyLayer=null, outlineLayer=null, ncLayer=null, pilotLayer=null, ctcLayer=null;
+  const SOUTH_VIEW=[[24.4,-106.7],[39.8,-75.0]];
+  function hexMix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);
+    return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');}
+  function violet(r){const v=Math.min(1,Math.sqrt(r/70000));
+    return v<.55?hexMix('#e0e7ff','#6366f1',v/.55):hexMix('#6366f1','#312e81',(v-.55)/.45);}
+  function showCount(label,num,sub){tcLabel.textContent=label; tcNum.innerHTML=num; tcSub.textContent=sub; tcEl.style.display='block';}
+  function hideCount(){tcEl.style.display='none';}
+  function dashed(features,weight){return L.geoJSON({type:'FeatureCollection',features},{interactive:false,
+    style:{color:COL.candidate,weight:weight||1.6,dashArray:'6 6',fill:true,fillColor:COL.candidate,fillOpacity:.05}});}
+  function clearSouth(){[countyLayer,outlineLayer,ncLayer,pilotLayer,ctcLayer].forEach(l=>{if(l)map.removeLayer(l);});
+    countyLayer=outlineLayer=ncLayer=pilotLayer=ctcLayer=null; hideCount();}
+  function countUp(target,ms,render){
+    return new Promise(res=>{ if(REDUCE){render(target);res();return;}
+      const t0=performance.now(); const step=now=>{ if(!tourRunning){res();return;}
+        const k=Math.min(1,(now-t0)/ms); render(Math.round(target*(1-Math.pow(1-k,3))));
+        if(k<1) requestAnimationFrame(step); else res(); }; requestAnimationFrame(step); });
   }
 
   async function runTour(){
@@ -517,7 +548,7 @@
     felGroups.forEach(g=>map.removeLayer(g));
     tourMarkers.forEach(t=>t.m.setStyle({fillOpacity:0, radius:1}));
     map.flyToBounds([[24,-125],[49,-66]],{duration:1.1});
-    setTourText(`<b>This is where America's civic-fellowship talent has gone.</b> Six national programs, watched year by year.`,0);
+    setTourText(`<b>Six national fellowships have made ${totalFellowsCount.toLocaleString()} placements.</b> Here is where they went, year by year.`,0);
     showTourLegend();
     felGroups.forEach(g=>g.addTo(map));
     await delay(REDUCE?200:1500);
@@ -535,44 +566,74 @@
       }
       tourYearEl.classList.remove('show');
     }
+    await delay(REDUCE?300:2400);
     if(!tourRunning) return;
+    if(!S){ finishTour(); return; }
 
-    setTourText(`<b>${totalFellowsCount.toLocaleString()} placements</b> across ${sources.length} national programs, three decades of investment in local government talent.`,0);
-    await delay(REDUCE?300:2800);
+    // 1. the American South
+    await flyAndWait(SOUTH_VIEW,{padding:[30,30],duration:1.6});
     if(!tourRunning) return;
-
-    southLayer=await ensureSouthLayer();
-    if(!tourRunning) return;
-    const southBounds=southLayer.getBounds();
-    await flyAndWait(southBounds,{padding:[40,40],duration:1.6});
-    if(!tourRunning) return;
-    southLayer.addTo(map);
-    const southCount=(N.fellows||[]).reduce((s,p)=>s+(pointInSouth(p.lat,p.lon)?p.f.length:0),0);
-    const southPct=Math.max(1, Math.round(100*southCount/totalFellowsCount));
-    setTourText(`<b>Only ${southPct}% of them ever reach Alabama, Georgia, Louisiana, Mississippi, or Tennessee.</b> Look how little of that talent has touched the Deep South.`,1);
+    outlineLayer=dashed(S.states.features).addTo(map);
+    tourMarkers.forEach(t=>t.m.setStyle({fillOpacity:.3}));
+    setTourText(`<b>The American South.</b> Sixteen states and D.C., home to 126 million people.`,1);
     await delay(REDUCE?300:3400);
     if(!tourRunning) return;
 
+    // 2. 30.6 million rural residents, county by county
     hideTourLegend();
-    tourMarkers.forEach(t=>t.m.setStyle({fillColor:COL.field, fillOpacity:.25}));
-    groups.candidate.addTo(map);
-    setTourText(`<b>Here are five Southern communities that show what's at stake:</b> Prichard, Jefferson County, Jackson, Mason, and Stonecrest.`,2);
+    felGroups.forEach(g=>map.removeLayer(g));
+    outlineLayer.setStyle({fillOpacity:0,opacity:.35});
+    countyLayer=L.geoJSON(S.counties,{interactive:false,style:f=>({color:'#ffffff',weight:.5,opacity:0,fillColor:violet(f.properties.r),fillOpacity:0})}).addTo(map);
+    const layers=[]; countyLayer.eachLayer(l=>layers.push(l));
+    layers.sort((a,b)=>a.feature.properties.lon-b.feature.properties.lon);
+    const cum=[]; layers.reduce((s,l,i)=>(cum[i]=s+l.feature.properties.r),0);
+    setTourText(`<b>${(S.totals.rural/1e6).toFixed(1)} million people live in the rural South.</b> That is one in four Southerners.`,2);
+    showCount('Rural South · 2020 Census','0','people living outside urban areas');
+    await new Promise(res=>{
+      const dur=REDUCE?1:6000, t0=performance.now(); let i=0;
+      const step=now=>{ if(!tourRunning){res();return;}
+        const k=Math.min(1,(now-t0)/dur), upto=Math.floor(k*layers.length);
+        for(;i<upto;i++) layers[i].setStyle({fillOpacity:.9,opacity:.6});
+        tcNum.textContent=(i?cum[i-1]:0).toLocaleString();
+        if(k<1) requestAnimationFrame(step); else { for(;i<layers.length;i++) layers[i].setStyle({fillOpacity:.9,opacity:.6}); tcNum.textContent=S.totals.rural.toLocaleString(); res(); } };
+      requestAnimationFrame(step); });
     await delay(REDUCE?300:3200);
     if(!tourRunning) return;
 
-    groups.hbcu.addTo(map);
-    setTourText(`<b>A Southern pipeline could recruit directly from the region's HBCU network,</b> technical talent already rooted in the South.`,3);
-    await delay(REDUCE?300:3000);
-    if(!tourRunning) return;
-
-    groups.elite.addTo(map);
-    setTourText(`<b>...and from the country's top technical schools</b>, broadening the pipeline beyond the region alone.`,4);
-    await delay(REDUCE?300:3000);
-    if(!tourRunning) return;
-
-    groups.arcs.addTo(map);
-    setTourText(`<b>Here's what it could look like connected:</b> an illustrative pipeline reaching the kind of communities the South can't currently attract.`,5);
+    // 3. mostly rural counties, and the few that ever hosted a fellow
+    countyLayer.eachLayer(l=>{ if(!l.feature.properties.m) l.setStyle({fillOpacity:.07,opacity:.2}); });
+    felGroups.forEach(g=>g.addTo(map));
+    const rf=new Set(S.rf);
+    tourMarkers.forEach((t,i)=>t.m.setStyle(rf.has(i)?{fillOpacity:.95,radius:tourR(t.n)}:{fillOpacity:0,radius:1}));
+    showCount('Mostly rural counties',`<em>${S.totals.hosted}</em> of ${S.totals.maj.toLocaleString()}`,'have ever hosted one of these fellows');
+    setTourText(`<b>${S.totals.maj.toLocaleString()} Southern counties are mostly rural.</b> Only ${S.totals.hosted} have ever hosted a fellow from these six programs.`,3);
     await delay(REDUCE?300:4200);
+    if(!tourRunning) return;
+
+    // 4. almost all of them in North Carolina
+    ncLayer=dashed(S.states.features.filter(f=>f.properties.id==='37'),2.4).addTo(map);
+    countyLayer.eachLayer(l=>{ const p=l.feature.properties; if(p.m && p.st!=='37') l.setStyle({fillOpacity:.4}); });
+    setTourText(`<b>${S.totals.hostedNC} of those ${S.totals.hosted} are in North Carolina.</b> Across the rest of the South, the count is ${S.totals.hosted-S.totals.hostedNC===1?'one':S.totals.hosted-S.totals.hostedNC}.`,4);
+    await delay(REDUCE?300:3800);
+    if(!tourRunning) return;
+
+    // 5. Civic Tech Corps starts in five states
+    map.removeLayer(ncLayer); ncLayer=null;
+    felGroups.forEach(g=>map.removeLayer(g));
+    countyLayer.eachLayer(l=>l.setStyle({fillOpacity:l.feature.properties.m?.35:.06,opacity:.25}));
+    pilotLayer=dashed(S.states.features.filter(f=>f.properties.pilot),2.4).addTo(map);
+    ctcLayer=L.layerGroup().addTo(map);
+    setTourText(`<b>Civic Tech Corps starts in five states.</b> 24 fellows in 2027, 48 in 2028, and 70 by 2029. Placements shown are illustrative.`,5);
+    let shown=0;
+    for(const [yr,total] of [[2027,24],[2028,48],[2029,70]]){
+      const batch=S.ctc.filter(c=>c[2]===yr);
+      batch.forEach(c=>L.circleMarker([c[0],c[1]],{radius:6,color:'#ffffff',weight:1.5,fillColor:COL.candidate,fillOpacity:1,interactive:false}).addTo(ctcLayer));
+      const from=shown; shown=total;
+      await countUp(total-from,REDUCE?1:1300,v=>showCount('Civic Tech Corps fellows',`<em>${from+v}</em>`,`serving in ${yr}, illustrative placements`));
+      await delay(REDUCE?200:1400);
+      if(!tourRunning) return;
+    }
+    await delay(REDUCE?300:3000);
     if(!tourRunning) return;
 
     finishTour();
