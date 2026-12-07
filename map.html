@@ -350,8 +350,8 @@
   const totalFellowsCount=tourMarkers.reduce((s,t)=>s+t.n,0);
 
   // ---- deep south state borders, fetched once and cached ----
-  const SOUTH_STATES=['Alabama','Georgia','Louisiana','Mississippi','Tennessee','Texas'];
-  const SOUTH_FALLBACK_BOUNDS=[[25.6,-106.7],[37.1,-80.7]];
+  const SOUTH_STATES=['Alabama','Georgia','Louisiana','Mississippi','Tennessee'];
+  const SOUTH_FALLBACK_BOUNDS=[[28.9,-94.1],[36.7,-80.8]];
   let southGeo=null, southGeoPromise=null;
   function loadSouthGeo(){
     if(southGeoPromise) return southGeoPromise;
@@ -549,7 +549,7 @@
     southLayer.addTo(map);
     const southCount=(N.fellows||[]).reduce((s,p)=>s+(pointInSouth(p.lat,p.lon)?p.f.length:0),0);
     const southPct=Math.max(1, Math.round(100*southCount/totalFellowsCount));
-    setTourText(`<b>Only ${southPct}% of them ever reach Alabama, Georgia, Louisiana, Mississippi, Tennessee, or Texas.</b> Look how little of that talent has touched the Deep South.`,1);
+    setTourText(`<b>Only ${southPct}% of them ever reach Alabama, Georgia, Louisiana, Mississippi, or Tennessee.</b> Look how little of that talent has touched the Deep South.`,1);
     await delay(REDUCE?300:3400);
     if(!tourRunning) return;
 
